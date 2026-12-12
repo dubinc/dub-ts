@@ -81,7 +81,7 @@ export type ProgramApplicationCreatedEventType = ClosedEnum<
   typeof ProgramApplicationCreatedEventType
 >;
 
-export type Platforms = {
+export type ProgramApplicationCreatedEventPlatforms = {
   type: ProgramApplicationCreatedEventType;
   identifier: string;
   verifiedAt: string | null;
@@ -175,7 +175,7 @@ export type ProgramApplicationCreatedEventPartner = {
   /**
    * The partner's website and social profiles, including when each was verified and audience stats (subscribers, views, and posts).
    */
-  platforms?: Array<Platforms> | null | undefined;
+  platforms?: Array<ProgramApplicationCreatedEventPlatforms> | null | undefined;
 };
 
 export type ProgramApplicationCreatedEventApplicationFormData = {
@@ -249,8 +249,8 @@ export const ProgramApplicationCreatedEventType$outboundSchema: z.ZodNativeEnum<
 > = ProgramApplicationCreatedEventType$inboundSchema;
 
 /** @internal */
-export const Platforms$inboundSchema: z.ZodType<
-  Platforms,
+export const ProgramApplicationCreatedEventPlatforms$inboundSchema: z.ZodType<
+  ProgramApplicationCreatedEventPlatforms,
   z.ZodTypeDef,
   unknown
 > = z.object({
@@ -262,7 +262,7 @@ export const Platforms$inboundSchema: z.ZodType<
   views: z.number().int().default(0),
 });
 /** @internal */
-export type Platforms$Outbound = {
+export type ProgramApplicationCreatedEventPlatforms$Outbound = {
   type: string;
   identifier: string;
   verifiedAt: string | null;
@@ -272,10 +272,10 @@ export type Platforms$Outbound = {
 };
 
 /** @internal */
-export const Platforms$outboundSchema: z.ZodType<
-  Platforms$Outbound,
+export const ProgramApplicationCreatedEventPlatforms$outboundSchema: z.ZodType<
+  ProgramApplicationCreatedEventPlatforms$Outbound,
   z.ZodTypeDef,
-  Platforms
+  ProgramApplicationCreatedEventPlatforms
 > = z.object({
   type: ProgramApplicationCreatedEventType$outboundSchema,
   identifier: z.string(),
@@ -285,16 +285,29 @@ export const Platforms$outboundSchema: z.ZodType<
   views: z.number().int().default(0),
 });
 
-export function platformsToJSON(platforms: Platforms): string {
-  return JSON.stringify(Platforms$outboundSchema.parse(platforms));
+export function programApplicationCreatedEventPlatformsToJSON(
+  programApplicationCreatedEventPlatforms:
+    ProgramApplicationCreatedEventPlatforms,
+): string {
+  return JSON.stringify(
+    ProgramApplicationCreatedEventPlatforms$outboundSchema.parse(
+      programApplicationCreatedEventPlatforms,
+    ),
+  );
 }
-export function platformsFromJSON(
+export function programApplicationCreatedEventPlatformsFromJSON(
   jsonString: string,
-): SafeParseResult<Platforms, SDKValidationError> {
+): SafeParseResult<
+  ProgramApplicationCreatedEventPlatforms,
+  SDKValidationError
+> {
   return safeParse(
     jsonString,
-    (x) => Platforms$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Platforms' from JSON`,
+    (x) =>
+      ProgramApplicationCreatedEventPlatforms$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'ProgramApplicationCreatedEventPlatforms' from JSON`,
   );
 }
 
@@ -324,8 +337,11 @@ export const ProgramApplicationCreatedEventPartner$inboundSchema: z.ZodType<
     ProgramApplicationCreatedEventDefaultPayoutMethod$inboundSchema,
   ),
   payoutsEnabledAt: z.nullable(z.string()),
-  platforms: z.nullable(z.array(z.lazy(() => Platforms$inboundSchema)))
-    .optional(),
+  platforms: z.nullable(
+    z.array(
+      z.lazy(() => ProgramApplicationCreatedEventPlatforms$inboundSchema),
+    ),
+  ).optional(),
 });
 /** @internal */
 export type ProgramApplicationCreatedEventPartner$Outbound = {
@@ -347,7 +363,10 @@ export type ProgramApplicationCreatedEventPartner$Outbound = {
   networkStatus: string;
   defaultPayoutMethod: string | null;
   payoutsEnabledAt: string | null;
-  platforms?: Array<Platforms$Outbound> | null | undefined;
+  platforms?:
+    | Array<ProgramApplicationCreatedEventPlatforms$Outbound>
+    | null
+    | undefined;
 };
 
 /** @internal */
@@ -376,8 +395,11 @@ export const ProgramApplicationCreatedEventPartner$outboundSchema: z.ZodType<
     ProgramApplicationCreatedEventDefaultPayoutMethod$outboundSchema,
   ),
   payoutsEnabledAt: z.nullable(z.string()),
-  platforms: z.nullable(z.array(z.lazy(() => Platforms$outboundSchema)))
-    .optional(),
+  platforms: z.nullable(
+    z.array(
+      z.lazy(() => ProgramApplicationCreatedEventPlatforms$outboundSchema),
+    ),
+  ).optional(),
 });
 
 export function programApplicationCreatedEventPartnerToJSON(

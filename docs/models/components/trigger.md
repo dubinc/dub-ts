@@ -1,6 +1,6 @@
 # Trigger
 
-The type of trigger method: link click or QR scan
+The type of trigger method: link click, QR scan, page view, deep link or direct attribution
 
 ## Example Usage
 
@@ -13,5 +13,5 @@ let value: Trigger = "link";
 ## Values
 
 ```typescript
-"qr" | "link" | "pageview" | "deeplink"
+"qr" | "link" | "pageview" | "deeplink" | "direct"
 ```

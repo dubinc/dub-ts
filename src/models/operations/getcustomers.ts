@@ -49,7 +49,7 @@ export type GetCustomersRequest = {
    */
   externalId?: string | undefined;
   /**
-   * A search query to filter customers by email, name, or customer ID (`cus_...`). If `email` or `externalId` is provided, this will be ignored.
+   * A search query to filter customers by email, name, external ID, or customer ID. A query that equals a customer's `externalId` returns only that customer. Queries starting with `cus_` exact-match the customer's Dub ID or Stripe customer ID. Wrap the query in double quotes to match whole words only, so `"84641"` does not match the external ID `846412`. If `email` or `externalId` is provided, this will be ignored.
    */
   search?: string | undefined;
   /**
