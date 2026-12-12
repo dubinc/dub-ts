@@ -185,6 +185,11 @@ run();
 * [updateMany](docs/sdks/links/README.md#updatemany) - Bulk update links
 * [upsert](docs/sdks/links/README.md#upsert) - Upsert a link
 
+### [Messages](docs/sdks/messages/README.md)
+
+* [list](docs/sdks/messages/README.md#list) - List all messages
+* [create](docs/sdks/messages/README.md#create) - Send a message to a partner
+
 ### [Partners](docs/sdks/partners/README.md)
 
 * [list](docs/sdks/partners/README.md#list) - List all partners
@@ -192,9 +197,14 @@ run();
 * [retrieveLinks](docs/sdks/partners/README.md#retrievelinks) - Retrieve a partner's links.
 * [createLink](docs/sdks/partners/README.md#createlink) - Create a link for a partner
 * [upsertLink](docs/sdks/partners/README.md#upsertlink) - Upsert a link for a partner
+* [listNetwork](docs/sdks/partners/README.md#listnetwork) - List all partners in the network
 * [analytics](docs/sdks/partners/README.md#analytics) - Retrieve analytics for a partner
 * [ban](docs/sdks/partners/README.md#ban) - Ban a partner
+* [unban](docs/sdks/partners/README.md#unban) - Unban a partner
 * [deactivate](docs/sdks/partners/README.md#deactivate) - Deactivate a partner
+* [reactivate](docs/sdks/partners/README.md#reactivate) - Reactivate a partner
+* [updateTags](docs/sdks/partners/README.md#updatetags) - Update the tags of partners
+* [updateGroup](docs/sdks/partners/README.md#updategroup) - Update the group of partners
 
 ### [Payouts](docs/sdks/payouts/README.md)
 
@@ -569,13 +579,20 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`linksUpdate`](docs/sdks/links/README.md#update) - Update a link
 - [`linksUpdateMany`](docs/sdks/links/README.md#updatemany) - Bulk update links
 - [`linksUpsert`](docs/sdks/links/README.md#upsert) - Upsert a link
+- [`messagesCreate`](docs/sdks/messages/README.md#create) - Send a message to a partner
+- [`messagesList`](docs/sdks/messages/README.md#list) - List all messages
 - [`partnersAnalytics`](docs/sdks/partners/README.md#analytics) - Retrieve analytics for a partner
 - [`partnersBan`](docs/sdks/partners/README.md#ban) - Ban a partner
 - [`partnersCreate`](docs/sdks/partners/README.md#create) - Create or update a partner
 - [`partnersCreateLink`](docs/sdks/partners/README.md#createlink) - Create a link for a partner
 - [`partnersDeactivate`](docs/sdks/partners/README.md#deactivate) - Deactivate a partner
 - [`partnersList`](docs/sdks/partners/README.md#list) - List all partners
+- [`partnersListNetwork`](docs/sdks/partners/README.md#listnetwork) - List all partners in the network
+- [`partnersReactivate`](docs/sdks/partners/README.md#reactivate) - Reactivate a partner
 - [`partnersRetrieveLinks`](docs/sdks/partners/README.md#retrievelinks) - Retrieve a partner's links.
+- [`partnersUnban`](docs/sdks/partners/README.md#unban) - Unban a partner
+- [`partnersUpdateGroup`](docs/sdks/partners/README.md#updategroup) - Update the group of partners
+- [`partnersUpdateTags`](docs/sdks/partners/README.md#updatetags) - Update the tags of partners
 - [`partnersUpsertLink`](docs/sdks/partners/README.md#upsertlink) - Upsert a link for a partner
 - [`payoutsList`](docs/sdks/payouts/README.md#list) - List all payouts
 - [`programApplicationsApprove`](docs/sdks/programapplications/README.md#approve) - Approve a partner application

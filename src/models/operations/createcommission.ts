@@ -132,7 +132,7 @@ export type RequestBody3 = {
     | null
     | undefined;
   /**
-   * Only used when `stripeInvoicesToImport` is not provided. The date of the manual sale event. Defaults to the current date and time if not provided.
+   * Only used when `stripeInvoicesToImport` is not provided. The date of the manual sale event. Defaults to the current date and time if not provided. Cannot be after today (UTC). A later time today is saved as the current time.
    */
   date?: string | null | undefined;
   /**
@@ -234,7 +234,7 @@ export type RequestBody2 = {
    */
   linkId?: string | null | undefined;
   /**
-   * The date and time of the lead event. If not provided, defaults to the current date and time.
+   * The date and time of the lead event. If not provided, defaults to the current date and time. Cannot be after today (UTC). A later time today is saved as the current time.
    */
   date?: string | null | undefined;
   /**
@@ -266,7 +266,7 @@ export type RequestBody1 = {
    */
   amount: number;
   /**
-   * If not provided, the current date will be used.
+   * If not provided, the current date will be used. Cannot be after today (UTC). A later time today is saved as the current time.
    */
   date?: string | null | undefined;
   /**

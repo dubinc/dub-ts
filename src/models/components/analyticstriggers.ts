@@ -9,22 +9,23 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 /**
- * The type of trigger method: link click or QR scan
+ * The type of trigger method: link click, QR scan, page view, deep link or direct attribution
  */
 export const Trigger = {
   Qr: "qr",
   Link: "link",
   Pageview: "pageview",
   Deeplink: "deeplink",
+  Direct: "direct",
 } as const;
 /**
- * The type of trigger method: link click or QR scan
+ * The type of trigger method: link click, QR scan, page view, deep link or direct attribution
  */
 export type Trigger = ClosedEnum<typeof Trigger>;
 
 export type AnalyticsTriggers = {
   /**
-   * The type of trigger method: link click or QR scan
+   * The type of trigger method: link click, QR scan, page view, deep link or direct attribution
    */
   trigger: Trigger;
   /**

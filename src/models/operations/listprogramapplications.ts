@@ -25,7 +25,7 @@ export type ListProgramApplicationsQueryParamSortOrder = ClosedEnum<
 /**
  * Filter applications by status. One of `pending`, `approved`, or `rejected`. Defaults to `pending`.
  */
-export const QueryParamStatus = {
+export const ListProgramApplicationsQueryParamStatus = {
   Pending: "pending",
   Approved: "approved",
   Rejected: "rejected",
@@ -33,7 +33,9 @@ export const QueryParamStatus = {
 /**
  * Filter applications by status. One of `pending`, `approved`, or `rejected`. Defaults to `pending`.
  */
-export type QueryParamStatus = ClosedEnum<typeof QueryParamStatus>;
+export type ListProgramApplicationsQueryParamStatus = ClosedEnum<
+  typeof ListProgramApplicationsQueryParamStatus
+>;
 
 export type ListProgramApplicationsRequest = {
   /**
@@ -55,7 +57,7 @@ export type ListProgramApplicationsRequest = {
   /**
    * Filter applications by status. One of `pending`, `approved`, or `rejected`. Defaults to `pending`.
    */
-  status?: QueryParamStatus | undefined;
+  status?: ListProgramApplicationsQueryParamStatus | undefined;
   /**
    * The page number for pagination. The first page is `1`.
    */
@@ -247,9 +249,9 @@ export const ListProgramApplicationsQueryParamSortOrder$outboundSchema:
     .nativeEnum(ListProgramApplicationsQueryParamSortOrder);
 
 /** @internal */
-export const QueryParamStatus$outboundSchema: z.ZodNativeEnum<
-  typeof QueryParamStatus
-> = z.nativeEnum(QueryParamStatus);
+export const ListProgramApplicationsQueryParamStatus$outboundSchema:
+  z.ZodNativeEnum<typeof ListProgramApplicationsQueryParamStatus> = z
+    .nativeEnum(ListProgramApplicationsQueryParamStatus);
 
 /** @internal */
 export type ListProgramApplicationsRequest$Outbound = {
@@ -274,7 +276,9 @@ export const ListProgramApplicationsRequest$outboundSchema: z.ZodType<
     "desc",
   ),
   search: z.string().optional(),
-  status: QueryParamStatus$outboundSchema.default("pending"),
+  status: ListProgramApplicationsQueryParamStatus$outboundSchema.default(
+    "pending",
+  ),
   page: z.number().int().optional(),
   pageSize: z.number().int().default(100),
 });
