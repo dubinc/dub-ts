@@ -18,7 +18,7 @@ export type PartnerEnrolledEventEvent = ClosedEnum<
 /**
  * The partner's network status on Dub.
  */
-export const NetworkStatus = {
+export const PartnerEnrolledEventNetworkStatus = {
   Draft: "draft",
   Submitted: "submitted",
   Approved: "approved",
@@ -29,7 +29,9 @@ export const NetworkStatus = {
 /**
  * The partner's network status on Dub.
  */
-export type NetworkStatus = ClosedEnum<typeof NetworkStatus>;
+export type PartnerEnrolledEventNetworkStatus = ClosedEnum<
+  typeof PartnerEnrolledEventNetworkStatus
+>;
 
 /**
  * The partner's default payout method. Connect: Bank account payouts via Stripe Connect; Stablecoin: USDC payouts directly to a crypto wallet; PayPal: Payouts via PayPal
@@ -195,7 +197,7 @@ export type PartnerEnrolledEventData = {
   /**
    * The partner's network status on Dub.
    */
-  networkStatus: NetworkStatus;
+  networkStatus: PartnerEnrolledEventNetworkStatus;
   /**
    * The partner's default payout method. Connect: Bank account payouts via Stripe Connect; Stablecoin: USDC payouts directly to a crypto wallet; PayPal: Payouts via PayPal
    */
@@ -371,13 +373,13 @@ export const PartnerEnrolledEventEvent$outboundSchema: z.ZodNativeEnum<
 > = PartnerEnrolledEventEvent$inboundSchema;
 
 /** @internal */
-export const NetworkStatus$inboundSchema: z.ZodNativeEnum<
-  typeof NetworkStatus
-> = z.nativeEnum(NetworkStatus);
+export const PartnerEnrolledEventNetworkStatus$inboundSchema: z.ZodNativeEnum<
+  typeof PartnerEnrolledEventNetworkStatus
+> = z.nativeEnum(PartnerEnrolledEventNetworkStatus);
 /** @internal */
-export const NetworkStatus$outboundSchema: z.ZodNativeEnum<
-  typeof NetworkStatus
-> = NetworkStatus$inboundSchema;
+export const PartnerEnrolledEventNetworkStatus$outboundSchema: z.ZodNativeEnum<
+  typeof PartnerEnrolledEventNetworkStatus
+> = PartnerEnrolledEventNetworkStatus$inboundSchema;
 
 /** @internal */
 export const DefaultPayoutMethod$inboundSchema: z.ZodNativeEnum<
@@ -557,7 +559,7 @@ export const PartnerEnrolledEventData$inboundSchema: z.ZodType<
   description: z.nullable(z.string()).optional(),
   country: z.nullable(z.string()),
   companyName: z.nullable(z.string()),
-  networkStatus: NetworkStatus$inboundSchema,
+  networkStatus: PartnerEnrolledEventNetworkStatus$inboundSchema,
   defaultPayoutMethod: z.nullable(DefaultPayoutMethod$inboundSchema),
   paypalEmail: z.nullable(z.string()),
   stripeConnectId: z.nullable(z.string()),
@@ -672,7 +674,7 @@ export const PartnerEnrolledEventData$outboundSchema: z.ZodType<
   description: z.nullable(z.string()).optional(),
   country: z.nullable(z.string()),
   companyName: z.nullable(z.string()),
-  networkStatus: NetworkStatus$outboundSchema,
+  networkStatus: PartnerEnrolledEventNetworkStatus$outboundSchema,
   defaultPayoutMethod: z.nullable(DefaultPayoutMethod$outboundSchema),
   paypalEmail: z.nullable(z.string()),
   stripeConnectId: z.nullable(z.string()),

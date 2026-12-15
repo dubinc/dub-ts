@@ -115,7 +115,7 @@ export type UpsertPartnerLinkLinkProps = {
 
 export type UpsertPartnerLinkRequestBody = {
   /**
-   * The ID of the partner to create a link for. Will take precedence over `tenantId` if provided.
+   * The ID of the partner. Will take precedence over `tenantId` if provided.
    */
   partnerId?: string | null | undefined;
   /**
