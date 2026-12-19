@@ -33,7 +33,7 @@ import {
 } from "../types/operations.js";
 
 /**
- * List all domains
+ * List domains
  *
  * @remarks
  * Retrieve a paginated list of domains for the authenticated workspace.

@@ -3,7 +3,7 @@
  */
 
 import { DubCore } from "../core.js";
-import { encodeJSON } from "../lib/encodings.js";
+import { encodeJSON, encodeSimple } from "../lib/encodings.js";
 import { matchStatusCode } from "../lib/http.js";
 import * as M from "../lib/matchers.js";
 import { compactMap } from "../lib/primitives.js";
@@ -34,7 +34,7 @@ import { Result } from "../types/fp.js";
  */
 export function trackSale(
   client: DubCore,
-  request?: operations.TrackSaleRequestBody | undefined,
+  request?: operations.TrackSaleRequest | undefined,
   options?: RequestOptions,
 ): APIPromise<
   Result<
@@ -67,7 +67,7 @@ export function trackSale(
 
 async function $do(
   client: DubCore,
-  request?: operations.TrackSaleRequestBody | undefined,
+  request?: operations.TrackSaleRequest | undefined,
   options?: RequestOptions,
 ): Promise<
   [
@@ -97,22 +97,25 @@ async function $do(
   const parsed = safeParse(
     request,
     (value) =>
-      operations.TrackSaleRequestBody$outboundSchema.optional().parse(value),
+      operations.TrackSaleRequest$outboundSchema.optional().parse(value),
     "Input validation failed",
   );
   if (!parsed.ok) {
     return [parsed, { status: "invalid" }];
   }
   const payload = parsed.value;
-  const body = payload === undefined
-    ? null
-    : encodeJSON("body", payload, { explode: true });
+  const body = encodeJSON("body", payload?.RequestBody, { explode: true });
 
   const path = pathToFunc("/track/sale")();
 
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json",
+    "Idempotency-Key": encodeSimple(
+      "Idempotency-Key",
+      payload?.["Idempotency-Key"],
+      { explode: false, charEncoding: "none" },
+    ),
   }));
 
   const secConfig = await extractSecurity(client._options.token);

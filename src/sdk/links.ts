@@ -20,7 +20,7 @@ import { PageIterator, unwrapResultIterator } from "../types/operations.js";
 
 export class Links extends ClientSDK {
   /**
-   * List all links
+   * List links
    *
    * @remarks
    * Retrieve a paginated list of links for the authenticated workspace.
@@ -54,7 +54,7 @@ export class Links extends ClientSDK {
   }
 
   /**
-   * Retrieve links count
+   * Count links
    *
    * @remarks
    * Retrieve the number of links for the authenticated workspace.

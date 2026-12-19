@@ -13,5 +13,5 @@ let value: ListProgramApplicationsDefaultPayoutMethod = "paypal";
 ## Values
 
 ```typescript
-"connect" | "stablecoin" | "paypal" | "tremendous"
+"connect" | "stablecoin" | "paypal" | "tremendous" | "wire"
 ```

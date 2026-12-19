@@ -14,7 +14,7 @@ let value: ListPartnersResponseBody = {
   country: "Guyana",
   companyName: "Marks Inc",
   networkStatus: "rejected",
-  defaultPayoutMethod: "tremendous",
+  defaultPayoutMethod: "wire",
   paypalEmail: "<value>",
   stripeConnectId: "<id>",
   payoutsEnabledAt: "<value>",

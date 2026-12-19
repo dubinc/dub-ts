@@ -33,7 +33,7 @@ export class Track extends ClientSDK {
    * Track a sale for a short link.
    */
   async sale(
-    request?: operations.TrackSaleRequestBody | undefined,
+    request?: operations.TrackSaleRequest | undefined,
     options?: RequestOptions,
   ): Promise<operations.TrackSaleResponseBody> {
     return unwrapAsync(trackSale(

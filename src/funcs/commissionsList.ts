@@ -34,7 +34,7 @@ import {
 } from "../types/operations.js";
 
 /**
- * List all commissions
+ * List commissions
  *
  * @remarks
  * Retrieve a paginated list of commissions for your partner program.

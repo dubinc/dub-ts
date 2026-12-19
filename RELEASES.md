@@ -2177,3 +2177,13 @@ Based on:
 - [typescript v0.75.1] .
 ### Releases
 - [NPM v0.75.1] https://www.npmjs.com/package/dub/v/0.75.1 - .
+
+## 2026-12-19 04:38:34
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.7 (2.973.8) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v0.75.2] .
+### Releases
+- [NPM v0.75.2] https://www.npmjs.com/package/dub/v/0.75.2 - .

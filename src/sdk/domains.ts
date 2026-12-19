@@ -16,7 +16,7 @@ import { PageIterator, unwrapResultIterator } from "../types/operations.js";
 
 export class Domains extends ClientSDK {
   /**
-   * List all domains
+   * List domains
    *
    * @remarks
    * Retrieve a paginated list of domains for the authenticated workspace.

@@ -28,7 +28,7 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * List all program applications
+ * List program applications
  *
  * @remarks
  * Retrieve a paginated list of applications for your partner program. Filter by `status` to list pending, approved, or rejected applications.

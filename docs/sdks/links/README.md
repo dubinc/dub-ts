@@ -4,9 +4,9 @@
 
 ### Available Operations
 
-* [list](#list) - List all links
+* [list](#list) - List links
 * [create](#create) - Create a link
-* [count](#count) - Retrieve links count
+* [count](#count) - Count links
 * [get](#get) - Retrieve a link
 * [delete](#delete) - Delete a link
 * [update](#update) - Update a link

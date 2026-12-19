@@ -68,6 +68,26 @@ yarn add dub
 ## Requirements
 
 For supported JavaScript runtimes, please consult [RUNTIMES.md](RUNTIMES.md).
+
+### Lazy operation loading in Node.js
+
+The `/node` entry point and its lazy SDK classes are generated for every SDK. No `gen.yaml` flag is needed; Node.js applications opt in to loading operation functions on first use by changing their import:
+
+```typescript
+import { Dub } from "dub/node";
+
+const sdk = new Dub();
+```
+
+The `/node` entry point keeps the same method signatures, pagination behaviour, and response helpers. Operation modules load through dynamic imports when a method is called. Models and error classes are shared with the standard entry points, rather than bundled into separate copies.
+
+The standard package entry point and SDK subpaths retain their static imports. Keep using those entry points in browser bundles, including IIFE and UMD builds, to avoid dynamic-import chunks. Custom root exports may still load additional modules.
+
+The Node SDK classes live in `src/sdk/*.lazy.ts`. Custom code regions in the standard SDK classes are not copied to these classes; apply any required customisations to their separate regions. Accept-header enums have the same values, but their enum objects are specific to each entry point.
+
+Generated model schemas are constructed synchronously and cached on first use with either entry point. Importing a model does not construct its schema; parsing or inspecting a schema does. This does not require changing the configured Zod version.
+
+`Object.freeze`, `Object.seal`, and `Object.preventExtensions` construct the schema and apply to the cached Zod object. Zod's own restrictions on frozen schemas still apply, including methods that install properties on first access.
 <!-- End Requirements [requirements] -->
 
 <!-- Start SDK Example Usage [usage] -->
@@ -120,24 +140,24 @@ run();
 
 ### [Analytics](docs/sdks/analytics/README.md)
 
-* [retrieve](docs/sdks/analytics/README.md#retrieve) - Retrieve analytics for a link, a domain, or the authenticated workspace.
+* [retrieve](docs/sdks/analytics/README.md#retrieve) - Retrieve analytics
 
 ### [Bounties](docs/sdks/bounties/README.md)
 
-* [listSubmissions](docs/sdks/bounties/README.md#listsubmissions) - List bounty submissions
+* [listSubmissions](docs/sdks/bounties/README.md#listsubmissions) - List submissions for a bounty
 * [approveSubmission](docs/sdks/bounties/README.md#approvesubmission) - Approve a bounty submission
 * [rejectSubmission](docs/sdks/bounties/README.md#rejectsubmission) - Reject a bounty submission
 
 ### [Commissions](docs/sdks/commissions/README.md)
 
-* [list](docs/sdks/commissions/README.md#list) - List all commissions
-* [create](docs/sdks/commissions/README.md#create) - Create commission
+* [list](docs/sdks/commissions/README.md#list) - List commissions
+* [create](docs/sdks/commissions/README.md#create) - Create a commission
 * [update](docs/sdks/commissions/README.md#update) - Update a commission
 * [updateMany](docs/sdks/commissions/README.md#updatemany) - Bulk update commissions
 
 ### [Customers](docs/sdks/customers/README.md)
 
-* [list](docs/sdks/customers/README.md#list) - List all customers
+* [list](docs/sdks/customers/README.md#list) - List customers
 * [get](docs/sdks/customers/README.md#get) - Retrieve a customer
 * [delete](docs/sdks/customers/README.md#delete) - Delete a customer
 * [update](docs/sdks/customers/README.md#update) - Update a customer
@@ -150,7 +170,7 @@ run();
 
 ### [Domains](docs/sdks/domains/README.md)
 
-* [list](docs/sdks/domains/README.md#list) - List all domains
+* [list](docs/sdks/domains/README.md#list) - List domains
 * [create](docs/sdks/domains/README.md#create) - Create a domain
 * [delete](docs/sdks/domains/README.md#delete) - Delete a domain
 * [update](docs/sdks/domains/README.md#update) - Update a domain
@@ -163,20 +183,20 @@ run();
 
 ### [Events](docs/sdks/events/README.md)
 
-* [list](docs/sdks/events/README.md#list) - List all events
+* [list](docs/sdks/events/README.md#list) - List events
 
 ### [Folders](docs/sdks/folders/README.md)
 
-* [list](docs/sdks/folders/README.md#list) - List all folders
+* [list](docs/sdks/folders/README.md#list) - List folders
 * [create](docs/sdks/folders/README.md#create) - Create a folder
 * [delete](docs/sdks/folders/README.md#delete) - Delete a folder
 * [update](docs/sdks/folders/README.md#update) - Update a folder
 
 ### [Links](docs/sdks/links/README.md)
 
-* [list](docs/sdks/links/README.md#list) - List all links
+* [list](docs/sdks/links/README.md#list) - List links
 * [create](docs/sdks/links/README.md#create) - Create a link
-* [count](docs/sdks/links/README.md#count) - Retrieve links count
+* [count](docs/sdks/links/README.md#count) - Count links
 * [get](docs/sdks/links/README.md#get) - Retrieve a link
 * [delete](docs/sdks/links/README.md#delete) - Delete a link
 * [update](docs/sdks/links/README.md#update) - Update a link
@@ -187,17 +207,17 @@ run();
 
 ### [Messages](docs/sdks/messages/README.md)
 
-* [list](docs/sdks/messages/README.md#list) - List all messages
+* [list](docs/sdks/messages/README.md#list) - List messages
 * [create](docs/sdks/messages/README.md#create) - Send a message to a partner
 
 ### [Partners](docs/sdks/partners/README.md)
 
-* [list](docs/sdks/partners/README.md#list) - List all partners
+* [list](docs/sdks/partners/README.md#list) - List partners
 * [create](docs/sdks/partners/README.md#create) - Create or update a partner
-* [retrieveLinks](docs/sdks/partners/README.md#retrievelinks) - Retrieve a partner's links.
+* [retrieveLinks](docs/sdks/partners/README.md#retrievelinks) - List links for a partner
 * [createLink](docs/sdks/partners/README.md#createlink) - Create a link for a partner
 * [upsertLink](docs/sdks/partners/README.md#upsertlink) - Upsert a link for a partner
-* [listNetwork](docs/sdks/partners/README.md#listnetwork) - List all partners in the network
+* [listNetwork](docs/sdks/partners/README.md#listnetwork) - List partners in the network
 * [analytics](docs/sdks/partners/README.md#analytics) - Retrieve analytics for a partner
 * [ban](docs/sdks/partners/README.md#ban) - Ban a partner
 * [unban](docs/sdks/partners/README.md#unban) - Unban a partner
@@ -208,13 +228,13 @@ run();
 
 ### [Payouts](docs/sdks/payouts/README.md)
 
-* [list](docs/sdks/payouts/README.md#list) - List all payouts
+* [list](docs/sdks/payouts/README.md#list) - List payouts
 
 ### [ProgramApplications](docs/sdks/programapplications/README.md)
 
-* [list](docs/sdks/programapplications/README.md#list) - List all program applications
-* [approve](docs/sdks/programapplications/README.md#approve) - Approve a partner application
-* [reject](docs/sdks/programapplications/README.md#reject) - Reject a partner application
+* [list](docs/sdks/programapplications/README.md#list) - List program applications
+* [approve](docs/sdks/programapplications/README.md#approve) - Approve a program application
+* [reject](docs/sdks/programapplications/README.md#reject) - Reject a program application
 
 ### [QRCodes](docs/sdks/qrcodes/README.md)
 
@@ -222,7 +242,7 @@ run();
 
 ### [Tags](docs/sdks/tags/README.md)
 
-* [list](docs/sdks/tags/README.md#list) - List all tags
+* [list](docs/sdks/tags/README.md#list) - List tags
 * [create](docs/sdks/tags/README.md#create) - Create a tag
 * [delete](docs/sdks/tags/README.md#delete) - Delete a tag
 * [update](docs/sdks/tags/README.md#update) - Update a tag
@@ -542,17 +562,17 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 
 <summary>Available standalone functions</summary>
 
-- [`analyticsRetrieve`](docs/sdks/analytics/README.md#retrieve) - Retrieve analytics for a link, a domain, or the authenticated workspace.
+- [`analyticsRetrieve`](docs/sdks/analytics/README.md#retrieve) - Retrieve analytics
 - [`bountiesApproveSubmission`](docs/sdks/bounties/README.md#approvesubmission) - Approve a bounty submission
-- [`bountiesListSubmissions`](docs/sdks/bounties/README.md#listsubmissions) - List bounty submissions
+- [`bountiesListSubmissions`](docs/sdks/bounties/README.md#listsubmissions) - List submissions for a bounty
 - [`bountiesRejectSubmission`](docs/sdks/bounties/README.md#rejectsubmission) - Reject a bounty submission
-- [`commissionsCreate`](docs/sdks/commissions/README.md#create) - Create commission
-- [`commissionsList`](docs/sdks/commissions/README.md#list) - List all commissions
+- [`commissionsCreate`](docs/sdks/commissions/README.md#create) - Create a commission
+- [`commissionsList`](docs/sdks/commissions/README.md#list) - List commissions
 - [`commissionsUpdate`](docs/sdks/commissions/README.md#update) - Update a commission
 - [`commissionsUpdateMany`](docs/sdks/commissions/README.md#updatemany) - Bulk update commissions
 - [`customersDelete`](docs/sdks/customers/README.md#delete) - Delete a customer
 - [`customersGet`](docs/sdks/customers/README.md#get) - Retrieve a customer
-- [`customersList`](docs/sdks/customers/README.md#list) - List all customers
+- [`customersList`](docs/sdks/customers/README.md#list) - List customers
 - [`customersUpdate`](docs/sdks/customers/README.md#update) - Update a customer
 - [`discountCodesCreate`](docs/sdks/discountcodes/README.md#create) - Create a discount code
 - [`discountCodesDelete`](docs/sdks/discountcodes/README.md#delete) - Delete a discount code
@@ -560,48 +580,48 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`domainsCheckStatus`](docs/sdks/domains/README.md#checkstatus) - Check the availability of one or more domains
 - [`domainsCreate`](docs/sdks/domains/README.md#create) - Create a domain
 - [`domainsDelete`](docs/sdks/domains/README.md#delete) - Delete a domain
-- [`domainsList`](docs/sdks/domains/README.md#list) - List all domains
+- [`domainsList`](docs/sdks/domains/README.md#list) - List domains
 - [`domainsRegister`](docs/sdks/domains/README.md#register) - Register a domain
 - [`domainsUpdate`](docs/sdks/domains/README.md#update) - Update a domain
 - [`embedTokensReferrals`](docs/sdks/embedtokens/README.md#referrals) - Create a referrals embed token
-- [`eventsList`](docs/sdks/events/README.md#list) - List all events
+- [`eventsList`](docs/sdks/events/README.md#list) - List events
 - [`foldersCreate`](docs/sdks/folders/README.md#create) - Create a folder
 - [`foldersDelete`](docs/sdks/folders/README.md#delete) - Delete a folder
-- [`foldersList`](docs/sdks/folders/README.md#list) - List all folders
+- [`foldersList`](docs/sdks/folders/README.md#list) - List folders
 - [`foldersUpdate`](docs/sdks/folders/README.md#update) - Update a folder
-- [`linksCount`](docs/sdks/links/README.md#count) - Retrieve links count
+- [`linksCount`](docs/sdks/links/README.md#count) - Count links
 - [`linksCreate`](docs/sdks/links/README.md#create) - Create a link
 - [`linksCreateMany`](docs/sdks/links/README.md#createmany) - Bulk create links
 - [`linksDelete`](docs/sdks/links/README.md#delete) - Delete a link
 - [`linksDeleteMany`](docs/sdks/links/README.md#deletemany) - Bulk delete links
 - [`linksGet`](docs/sdks/links/README.md#get) - Retrieve a link
-- [`linksList`](docs/sdks/links/README.md#list) - List all links
+- [`linksList`](docs/sdks/links/README.md#list) - List links
 - [`linksUpdate`](docs/sdks/links/README.md#update) - Update a link
 - [`linksUpdateMany`](docs/sdks/links/README.md#updatemany) - Bulk update links
 - [`linksUpsert`](docs/sdks/links/README.md#upsert) - Upsert a link
 - [`messagesCreate`](docs/sdks/messages/README.md#create) - Send a message to a partner
-- [`messagesList`](docs/sdks/messages/README.md#list) - List all messages
+- [`messagesList`](docs/sdks/messages/README.md#list) - List messages
 - [`partnersAnalytics`](docs/sdks/partners/README.md#analytics) - Retrieve analytics for a partner
 - [`partnersBan`](docs/sdks/partners/README.md#ban) - Ban a partner
 - [`partnersCreate`](docs/sdks/partners/README.md#create) - Create or update a partner
 - [`partnersCreateLink`](docs/sdks/partners/README.md#createlink) - Create a link for a partner
 - [`partnersDeactivate`](docs/sdks/partners/README.md#deactivate) - Deactivate a partner
-- [`partnersList`](docs/sdks/partners/README.md#list) - List all partners
-- [`partnersListNetwork`](docs/sdks/partners/README.md#listnetwork) - List all partners in the network
+- [`partnersList`](docs/sdks/partners/README.md#list) - List partners
+- [`partnersListNetwork`](docs/sdks/partners/README.md#listnetwork) - List partners in the network
 - [`partnersReactivate`](docs/sdks/partners/README.md#reactivate) - Reactivate a partner
-- [`partnersRetrieveLinks`](docs/sdks/partners/README.md#retrievelinks) - Retrieve a partner's links.
+- [`partnersRetrieveLinks`](docs/sdks/partners/README.md#retrievelinks) - List links for a partner
 - [`partnersUnban`](docs/sdks/partners/README.md#unban) - Unban a partner
 - [`partnersUpdateGroup`](docs/sdks/partners/README.md#updategroup) - Update the group of partners
 - [`partnersUpdateTags`](docs/sdks/partners/README.md#updatetags) - Update the tags of partners
 - [`partnersUpsertLink`](docs/sdks/partners/README.md#upsertlink) - Upsert a link for a partner
-- [`payoutsList`](docs/sdks/payouts/README.md#list) - List all payouts
-- [`programApplicationsApprove`](docs/sdks/programapplications/README.md#approve) - Approve a partner application
-- [`programApplicationsList`](docs/sdks/programapplications/README.md#list) - List all program applications
-- [`programApplicationsReject`](docs/sdks/programapplications/README.md#reject) - Reject a partner application
+- [`payoutsList`](docs/sdks/payouts/README.md#list) - List payouts
+- [`programApplicationsApprove`](docs/sdks/programapplications/README.md#approve) - Approve a program application
+- [`programApplicationsList`](docs/sdks/programapplications/README.md#list) - List program applications
+- [`programApplicationsReject`](docs/sdks/programapplications/README.md#reject) - Reject a program application
 - [`qrCodesGet`](docs/sdks/qrcodes/README.md#get) - Retrieve a QR code
 - [`tagsCreate`](docs/sdks/tags/README.md#create) - Create a tag
 - [`tagsDelete`](docs/sdks/tags/README.md#delete) - Delete a tag
-- [`tagsList`](docs/sdks/tags/README.md#list) - List all tags
+- [`tagsList`](docs/sdks/tags/README.md#list) - List tags
 - [`tagsUpdate`](docs/sdks/tags/README.md#update) - Update a tag
 - [`trackLead`](docs/sdks/track/README.md#lead) - Track a lead
 - [`trackSale`](docs/sdks/track/README.md#sale) - Track a sale

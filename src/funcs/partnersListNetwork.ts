@@ -29,7 +29,7 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * List all partners in the network
+ * List partners in the network
  *
  * @remarks
  * List the partners in the Dub partner network for your program. The partner network must be enabled for the program.
