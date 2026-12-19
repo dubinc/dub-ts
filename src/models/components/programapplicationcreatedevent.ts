@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -61,6 +61,7 @@ export const ProgramApplicationCreatedEventDefaultPayoutMethod = {
   Stablecoin: "stablecoin",
   Paypal: "paypal",
   Tremendous: "tremendous",
+  Wire: "wire",
 } as const;
 /**
  * The partner's default payout method. Connect: Bank account payouts via Stripe Connect; Stablecoin: USDC payouts directly to a crypto wallet; PayPal: Payouts via PayPal
@@ -205,7 +206,9 @@ export type ProgramApplicationCreatedEvent = {
 /** @internal */
 export const ProgramApplicationCreatedEventEvent$inboundSchema: z.ZodNativeEnum<
   typeof ProgramApplicationCreatedEventEvent
-> = z.nativeEnum(ProgramApplicationCreatedEventEvent);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ProgramApplicationCreatedEventEvent)
+);
 /** @internal */
 export const ProgramApplicationCreatedEventEvent$outboundSchema:
   z.ZodNativeEnum<typeof ProgramApplicationCreatedEventEvent> =
@@ -213,9 +216,10 @@ export const ProgramApplicationCreatedEventEvent$outboundSchema:
 
 /** @internal */
 export const ProgramApplicationCreatedEventStatus$inboundSchema:
-  z.ZodNativeEnum<typeof ProgramApplicationCreatedEventStatus> = z.nativeEnum(
-    ProgramApplicationCreatedEventStatus,
-  );
+  z.ZodNativeEnum<typeof ProgramApplicationCreatedEventStatus> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(ProgramApplicationCreatedEventStatus)
+    );
 /** @internal */
 export const ProgramApplicationCreatedEventStatus$outboundSchema:
   z.ZodNativeEnum<typeof ProgramApplicationCreatedEventStatus> =
@@ -223,8 +227,10 @@ export const ProgramApplicationCreatedEventStatus$outboundSchema:
 
 /** @internal */
 export const ProgramApplicationCreatedEventNetworkStatus$inboundSchema:
-  z.ZodNativeEnum<typeof ProgramApplicationCreatedEventNetworkStatus> = z
-    .nativeEnum(ProgramApplicationCreatedEventNetworkStatus);
+  z.ZodNativeEnum<typeof ProgramApplicationCreatedEventNetworkStatus> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(ProgramApplicationCreatedEventNetworkStatus)
+    );
 /** @internal */
 export const ProgramApplicationCreatedEventNetworkStatus$outboundSchema:
   z.ZodNativeEnum<typeof ProgramApplicationCreatedEventNetworkStatus> =
@@ -232,8 +238,10 @@ export const ProgramApplicationCreatedEventNetworkStatus$outboundSchema:
 
 /** @internal */
 export const ProgramApplicationCreatedEventDefaultPayoutMethod$inboundSchema:
-  z.ZodNativeEnum<typeof ProgramApplicationCreatedEventDefaultPayoutMethod> = z
-    .nativeEnum(ProgramApplicationCreatedEventDefaultPayoutMethod);
+  z.ZodNativeEnum<typeof ProgramApplicationCreatedEventDefaultPayoutMethod> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(ProgramApplicationCreatedEventDefaultPayoutMethod)
+    );
 /** @internal */
 export const ProgramApplicationCreatedEventDefaultPayoutMethod$outboundSchema:
   z.ZodNativeEnum<typeof ProgramApplicationCreatedEventDefaultPayoutMethod> =
@@ -242,7 +250,9 @@ export const ProgramApplicationCreatedEventDefaultPayoutMethod$outboundSchema:
 /** @internal */
 export const ProgramApplicationCreatedEventType$inboundSchema: z.ZodNativeEnum<
   typeof ProgramApplicationCreatedEventType
-> = z.nativeEnum(ProgramApplicationCreatedEventType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ProgramApplicationCreatedEventType)
+);
 /** @internal */
 export const ProgramApplicationCreatedEventType$outboundSchema: z.ZodNativeEnum<
   typeof ProgramApplicationCreatedEventType
@@ -253,14 +263,16 @@ export const ProgramApplicationCreatedEventPlatforms$inboundSchema: z.ZodType<
   ProgramApplicationCreatedEventPlatforms,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  type: ProgramApplicationCreatedEventType$inboundSchema,
-  identifier: z.string(),
-  verifiedAt: z.nullable(z.string()),
-  subscribers: z.number().int().default(0),
-  posts: z.number().int().default(0),
-  views: z.number().int().default(0),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: ProgramApplicationCreatedEventType$inboundSchema,
+    identifier: z.string(),
+    verifiedAt: z.nullable(z.string()),
+    subscribers: z.number().int().default(0),
+    posts: z.number().int().default(0),
+    views: z.number().int().default(0),
+  })
+);
 /** @internal */
 export type ProgramApplicationCreatedEventPlatforms$Outbound = {
   type: string;
@@ -276,14 +288,16 @@ export const ProgramApplicationCreatedEventPlatforms$outboundSchema: z.ZodType<
   ProgramApplicationCreatedEventPlatforms$Outbound,
   z.ZodTypeDef,
   ProgramApplicationCreatedEventPlatforms
-> = z.object({
-  type: ProgramApplicationCreatedEventType$outboundSchema,
-  identifier: z.string(),
-  verifiedAt: z.nullable(z.string()),
-  subscribers: z.number().int().default(0),
-  posts: z.number().int().default(0),
-  views: z.number().int().default(0),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: ProgramApplicationCreatedEventType$outboundSchema,
+    identifier: z.string(),
+    verifiedAt: z.nullable(z.string()),
+    subscribers: z.number().int().default(0),
+    posts: z.number().int().default(0),
+    views: z.number().int().default(0),
+  })
+);
 
 export function programApplicationCreatedEventPlatformsToJSON(
   programApplicationCreatedEventPlatforms:
@@ -316,33 +330,33 @@ export const ProgramApplicationCreatedEventPartner$inboundSchema: z.ZodType<
   ProgramApplicationCreatedEventPartner,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.string(),
-  name: z.string(),
-  companyName: z.nullable(z.string()),
-  email: z.nullable(z.string()),
-  image: z.nullable(z.string()),
-  description: z.nullable(z.string()).optional(),
-  country: z.nullable(z.string()),
-  groupId: z.nullable(z.string()).optional(),
-  status: ProgramApplicationCreatedEventStatus$inboundSchema,
-  website: z.nullable(z.string()).optional(),
-  youtube: z.nullable(z.string()).optional(),
-  twitter: z.nullable(z.string()).optional(),
-  linkedin: z.nullable(z.string()).optional(),
-  instagram: z.nullable(z.string()).optional(),
-  tiktok: z.nullable(z.string()).optional(),
-  networkStatus: ProgramApplicationCreatedEventNetworkStatus$inboundSchema,
-  defaultPayoutMethod: z.nullable(
-    ProgramApplicationCreatedEventDefaultPayoutMethod$inboundSchema,
-  ),
-  payoutsEnabledAt: z.nullable(z.string()),
-  platforms: z.nullable(
-    z.array(
-      z.lazy(() => ProgramApplicationCreatedEventPlatforms$inboundSchema),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    name: z.string(),
+    companyName: z.nullable(z.string()),
+    email: z.nullable(z.string()),
+    image: z.nullable(z.string()),
+    description: z.nullable(z.string()).optional(),
+    country: z.nullable(z.string()),
+    groupId: z.nullable(z.string()).optional(),
+    status: ProgramApplicationCreatedEventStatus$inboundSchema,
+    website: z.nullable(z.string()).optional(),
+    youtube: z.nullable(z.string()).optional(),
+    twitter: z.nullable(z.string()).optional(),
+    linkedin: z.nullable(z.string()).optional(),
+    instagram: z.nullable(z.string()).optional(),
+    tiktok: z.nullable(z.string()).optional(),
+    networkStatus: ProgramApplicationCreatedEventNetworkStatus$inboundSchema,
+    defaultPayoutMethod: z.nullable(
+      ProgramApplicationCreatedEventDefaultPayoutMethod$inboundSchema,
     ),
-  ).optional(),
-});
+    payoutsEnabledAt: z.nullable(z.string()),
+    platforms: z.nullable(z.array(z.lazy(() =>
+      ProgramApplicationCreatedEventPlatforms$inboundSchema
+    ))).optional(),
+  })
+);
 /** @internal */
 export type ProgramApplicationCreatedEventPartner$Outbound = {
   id: string;
@@ -374,33 +388,33 @@ export const ProgramApplicationCreatedEventPartner$outboundSchema: z.ZodType<
   ProgramApplicationCreatedEventPartner$Outbound,
   z.ZodTypeDef,
   ProgramApplicationCreatedEventPartner
-> = z.object({
-  id: z.string(),
-  name: z.string(),
-  companyName: z.nullable(z.string()),
-  email: z.nullable(z.string()),
-  image: z.nullable(z.string()),
-  description: z.nullable(z.string()).optional(),
-  country: z.nullable(z.string()),
-  groupId: z.nullable(z.string()).optional(),
-  status: ProgramApplicationCreatedEventStatus$outboundSchema,
-  website: z.nullable(z.string()).optional(),
-  youtube: z.nullable(z.string()).optional(),
-  twitter: z.nullable(z.string()).optional(),
-  linkedin: z.nullable(z.string()).optional(),
-  instagram: z.nullable(z.string()).optional(),
-  tiktok: z.nullable(z.string()).optional(),
-  networkStatus: ProgramApplicationCreatedEventNetworkStatus$outboundSchema,
-  defaultPayoutMethod: z.nullable(
-    ProgramApplicationCreatedEventDefaultPayoutMethod$outboundSchema,
-  ),
-  payoutsEnabledAt: z.nullable(z.string()),
-  platforms: z.nullable(
-    z.array(
-      z.lazy(() => ProgramApplicationCreatedEventPlatforms$outboundSchema),
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    name: z.string(),
+    companyName: z.nullable(z.string()),
+    email: z.nullable(z.string()),
+    image: z.nullable(z.string()),
+    description: z.nullable(z.string()).optional(),
+    country: z.nullable(z.string()),
+    groupId: z.nullable(z.string()).optional(),
+    status: ProgramApplicationCreatedEventStatus$outboundSchema,
+    website: z.nullable(z.string()).optional(),
+    youtube: z.nullable(z.string()).optional(),
+    twitter: z.nullable(z.string()).optional(),
+    linkedin: z.nullable(z.string()).optional(),
+    instagram: z.nullable(z.string()).optional(),
+    tiktok: z.nullable(z.string()).optional(),
+    networkStatus: ProgramApplicationCreatedEventNetworkStatus$outboundSchema,
+    defaultPayoutMethod: z.nullable(
+      ProgramApplicationCreatedEventDefaultPayoutMethod$outboundSchema,
     ),
-  ).optional(),
-});
+    payoutsEnabledAt: z.nullable(z.string()),
+    platforms: z.nullable(z.array(z.lazy(() =>
+      ProgramApplicationCreatedEventPlatforms$outboundSchema
+    ))).optional(),
+  })
+);
 
 export function programApplicationCreatedEventPartnerToJSON(
   programApplicationCreatedEventPartner: ProgramApplicationCreatedEventPartner,
@@ -428,10 +442,12 @@ export const ProgramApplicationCreatedEventApplicationFormData$inboundSchema:
     ProgramApplicationCreatedEventApplicationFormData,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    label: z.string(),
-    value: z.nullable(z.string()),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      label: z.string(),
+      value: z.nullable(z.string()),
+    })
+  );
 /** @internal */
 export type ProgramApplicationCreatedEventApplicationFormData$Outbound = {
   label: string;
@@ -444,10 +460,12 @@ export const ProgramApplicationCreatedEventApplicationFormData$outboundSchema:
     ProgramApplicationCreatedEventApplicationFormData$Outbound,
     z.ZodTypeDef,
     ProgramApplicationCreatedEventApplicationFormData
-  > = z.object({
-    label: z.string(),
-    value: z.nullable(z.string()),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      label: z.string(),
+      value: z.nullable(z.string()),
+    })
+  );
 
 export function programApplicationCreatedEventApplicationFormDataToJSON(
   programApplicationCreatedEventApplicationFormData:
@@ -480,16 +498,16 @@ export const ProgramApplicationCreatedEventData$inboundSchema: z.ZodType<
   ProgramApplicationCreatedEventData,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.string(),
-  createdAt: z.string(),
-  partner: z.lazy(() => ProgramApplicationCreatedEventPartner$inboundSchema),
-  applicationFormData: z.nullable(
-    z.array(z.lazy(() =>
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    createdAt: z.string(),
+    partner: z.lazy(() => ProgramApplicationCreatedEventPartner$inboundSchema),
+    applicationFormData: z.nullable(z.array(z.lazy(() =>
       ProgramApplicationCreatedEventApplicationFormData$inboundSchema
-    )),
-  ),
-});
+    ))),
+  })
+);
 /** @internal */
 export type ProgramApplicationCreatedEventData$Outbound = {
   id: string;
@@ -505,16 +523,16 @@ export const ProgramApplicationCreatedEventData$outboundSchema: z.ZodType<
   ProgramApplicationCreatedEventData$Outbound,
   z.ZodTypeDef,
   ProgramApplicationCreatedEventData
-> = z.object({
-  id: z.string(),
-  createdAt: z.string(),
-  partner: z.lazy(() => ProgramApplicationCreatedEventPartner$outboundSchema),
-  applicationFormData: z.nullable(
-    z.array(z.lazy(() =>
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    createdAt: z.string(),
+    partner: z.lazy(() => ProgramApplicationCreatedEventPartner$outboundSchema),
+    applicationFormData: z.nullable(z.array(z.lazy(() =>
       ProgramApplicationCreatedEventApplicationFormData$outboundSchema
-    )),
-  ),
-});
+    ))),
+  })
+);
 
 export function programApplicationCreatedEventDataToJSON(
   programApplicationCreatedEventData: ProgramApplicationCreatedEventData,
@@ -541,12 +559,14 @@ export const ProgramApplicationCreatedEvent$inboundSchema: z.ZodType<
   ProgramApplicationCreatedEvent,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.string(),
-  event: ProgramApplicationCreatedEventEvent$inboundSchema,
-  createdAt: z.string(),
-  data: z.lazy(() => ProgramApplicationCreatedEventData$inboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    event: ProgramApplicationCreatedEventEvent$inboundSchema,
+    createdAt: z.string(),
+    data: z.lazy(() => ProgramApplicationCreatedEventData$inboundSchema),
+  })
+);
 /** @internal */
 export type ProgramApplicationCreatedEvent$Outbound = {
   id: string;
@@ -560,12 +580,14 @@ export const ProgramApplicationCreatedEvent$outboundSchema: z.ZodType<
   ProgramApplicationCreatedEvent$Outbound,
   z.ZodTypeDef,
   ProgramApplicationCreatedEvent
-> = z.object({
-  id: z.string(),
-  event: ProgramApplicationCreatedEventEvent$outboundSchema,
-  createdAt: z.string(),
-  data: z.lazy(() => ProgramApplicationCreatedEventData$outboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    event: ProgramApplicationCreatedEventEvent$outboundSchema,
+    createdAt: z.string(),
+    data: z.lazy(() => ProgramApplicationCreatedEventData$outboundSchema),
+  })
+);
 
 export function programApplicationCreatedEventToJSON(
   programApplicationCreatedEvent: ProgramApplicationCreatedEvent,

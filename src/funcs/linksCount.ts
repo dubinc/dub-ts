@@ -28,7 +28,7 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * Retrieve links count
+ * Count links
  *
  * @remarks
  * Retrieve the number of links for the authenticated workspace.

@@ -13,7 +13,7 @@ import { unwrapAsync } from "../types/fp.js";
 
 export class Folders extends ClientSDK {
   /**
-   * List all folders
+   * List folders
    *
    * @remarks
    * Retrieve a paginated list of folders for the authenticated workspace.

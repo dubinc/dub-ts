@@ -22,7 +22,7 @@ import { unwrapAsync } from "../types/fp.js";
 
 export class Partners extends ClientSDK {
   /**
-   * List all partners
+   * List partners
    *
    * @remarks
    * List all partners for a partner program.
@@ -56,7 +56,7 @@ export class Partners extends ClientSDK {
   }
 
   /**
-   * Retrieve a partner's links.
+   * List links for a partner
    *
    * @remarks
    * Retrieve a partner's links by their partner ID or tenant ID.
@@ -107,7 +107,7 @@ export class Partners extends ClientSDK {
   }
 
   /**
-   * List all partners in the network
+   * List partners in the network
    *
    * @remarks
    * List the partners in the Dub partner network for your program. The partner network must be enabled for the program.

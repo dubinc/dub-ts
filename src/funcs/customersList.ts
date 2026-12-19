@@ -34,7 +34,7 @@ import {
 } from "../types/operations.js";
 
 /**
- * List all customers
+ * List customers
  *
  * @remarks
  * Retrieve a paginated list of customers for the authenticated workspace.

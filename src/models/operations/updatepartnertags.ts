@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -53,12 +53,14 @@ export const UpdatePartnerTagsRequestBody$outboundSchema: z.ZodType<
   UpdatePartnerTagsRequestBody$Outbound,
   z.ZodTypeDef,
   UpdatePartnerTagsRequestBody
-> = z.object({
-  partnerIds: z.array(z.string()).optional(),
-  tenantIds: z.array(z.string()).optional(),
-  addTagIds: z.array(z.string()).optional(),
-  removeTagIds: z.array(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    partnerIds: z.array(z.string()).optional(),
+    tenantIds: z.array(z.string()).optional(),
+    addTagIds: z.array(z.string()).optional(),
+    removeTagIds: z.array(z.string()).optional(),
+  })
+);
 
 export function updatePartnerTagsRequestBodyToJSON(
   updatePartnerTagsRequestBody: UpdatePartnerTagsRequestBody,
@@ -75,10 +77,12 @@ export const UpdatePartnerTagsResponseBody$inboundSchema: z.ZodType<
   UpdatePartnerTagsResponseBody,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  added: z.number(),
-  removed: z.number(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    added: z.number(),
+    removed: z.number(),
+  })
+);
 
 export function updatePartnerTagsResponseBodyFromJSON(
   jsonString: string,

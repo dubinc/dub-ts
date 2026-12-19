@@ -9,10 +9,10 @@ import { unwrapAsync } from "../types/fp.js";
 
 export class Analytics extends ClientSDK {
   /**
-   * Retrieve analytics for a link, a domain, or the authenticated workspace.
+   * Retrieve analytics
    *
    * @remarks
-   * Retrieve analytics for a link, a domain, or the authenticated workspace. The response type depends on the `event` and `type` query parameters.
+   * Retrieve clicks, leads and sales for the authenticated workspace, as a total, a timeseries or broken down by a dimension such as country or link. Narrow the results with filters such as `linkId`, `domain`, `tagId`, `folderId`, `partnerId` or `customerId`. The response shape depends on the `event` and `groupBy` query parameters.
    */
   async retrieve(
     request?: operations.RetrieveAnalyticsRequest | undefined,

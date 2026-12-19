@@ -9,7 +9,7 @@ import { unwrapAsync } from "../types/fp.js";
 
 export class Events extends ClientSDK {
   /**
-   * List all events
+   * List events
    *
    * @remarks
    * Retrieve a paginated list of events for the authenticated workspace.

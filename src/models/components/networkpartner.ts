@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -221,56 +221,58 @@ export type NetworkPartner = {
 };
 
 /** @internal */
-export const ProfileType$inboundSchema: z.ZodNativeEnum<typeof ProfileType> = z
-  .nativeEnum(ProfileType);
+export const ProfileType$inboundSchema: z.ZodNativeEnum<typeof ProfileType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ProfileType));
 
 /** @internal */
 export const NetworkStatus$inboundSchema: z.ZodNativeEnum<
   typeof NetworkStatus
-> = z.nativeEnum(NetworkStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(NetworkStatus));
 
 /** @internal */
 export const MonthlyTraffic$inboundSchema: z.ZodNativeEnum<
   typeof MonthlyTraffic
-> = z.nativeEnum(MonthlyTraffic);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(MonthlyTraffic));
 
 /** @internal */
 export const PreferredEarningStructures$inboundSchema: z.ZodNativeEnum<
   typeof PreferredEarningStructures
-> = z.nativeEnum(PreferredEarningStructures);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PreferredEarningStructures));
 
 /** @internal */
 export const SalesChannels$inboundSchema: z.ZodNativeEnum<
   typeof SalesChannels
-> = z.nativeEnum(SalesChannels);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(SalesChannels));
 
 /** @internal */
 export const IdentityVerificationStatus$inboundSchema: z.ZodNativeEnum<
   typeof IdentityVerificationStatus
-> = z.nativeEnum(IdentityVerificationStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(IdentityVerificationStatus));
 
 /** @internal */
-export const Categories$inboundSchema: z.ZodNativeEnum<typeof Categories> = z
-  .nativeEnum(Categories);
+export const Categories$inboundSchema: z.ZodNativeEnum<typeof Categories> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Categories));
 
 /** @internal */
 export const NetworkPartnerType$inboundSchema: z.ZodNativeEnum<
   typeof NetworkPartnerType
-> = z.nativeEnum(NetworkPartnerType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(NetworkPartnerType));
 
 /** @internal */
 export const Platforms$inboundSchema: z.ZodType<
   Platforms,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  type: NetworkPartnerType$inboundSchema,
-  identifier: z.string(),
-  verifiedAt: z.nullable(z.string()),
-  subscribers: z.number().int().default(0),
-  posts: z.number().int().default(0),
-  views: z.number().int().default(0),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: NetworkPartnerType$inboundSchema,
+    identifier: z.string(),
+    verifiedAt: z.nullable(z.string()),
+    subscribers: z.number().int().default(0),
+    posts: z.number().int().default(0),
+    views: z.number().int().default(0),
+  })
+);
 
 export function platformsFromJSON(
   jsonString: string,
@@ -287,31 +289,34 @@ export const NetworkPartner$inboundSchema: z.ZodType<
   NetworkPartner,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.string(),
-  name: z.string(),
-  companyName: z.nullable(z.string()),
-  country: z.nullable(z.string()),
-  profileType: ProfileType$inboundSchema,
-  image: z.nullable(z.string()),
-  description: z.nullable(z.string()).optional(),
-  createdAt: z.string(),
-  networkStatus: NetworkStatus$inboundSchema,
-  monthlyTraffic: z.nullable(MonthlyTraffic$inboundSchema).optional(),
-  preferredEarningStructures: z.array(PreferredEarningStructures$inboundSchema)
-    .optional(),
-  salesChannels: z.array(SalesChannels$inboundSchema).optional(),
-  identityVerificationStatus: z.nullable(
-    IdentityVerificationStatus$inboundSchema,
-  ),
-  identityVerifiedAt: z.nullable(z.string()),
-  starredAt: z.nullable(z.string()),
-  invitedAt: z.nullable(z.string()),
-  ignoredAt: z.nullable(z.string()),
-  recruitedAt: z.nullable(z.string()),
-  categories: z.array(Categories$inboundSchema),
-  platforms: z.array(z.lazy(() => Platforms$inboundSchema)),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    name: z.string(),
+    companyName: z.nullable(z.string()),
+    country: z.nullable(z.string()),
+    profileType: ProfileType$inboundSchema,
+    image: z.nullable(z.string()),
+    description: z.nullable(z.string()).optional(),
+    createdAt: z.string(),
+    networkStatus: NetworkStatus$inboundSchema,
+    monthlyTraffic: z.nullable(MonthlyTraffic$inboundSchema).optional(),
+    preferredEarningStructures: z.array(
+      PreferredEarningStructures$inboundSchema,
+    ).optional(),
+    salesChannels: z.array(SalesChannels$inboundSchema).optional(),
+    identityVerificationStatus: z.nullable(
+      IdentityVerificationStatus$inboundSchema,
+    ),
+    identityVerifiedAt: z.nullable(z.string()),
+    starredAt: z.nullable(z.string()),
+    invitedAt: z.nullable(z.string()),
+    ignoredAt: z.nullable(z.string()),
+    recruitedAt: z.nullable(z.string()),
+    categories: z.array(Categories$inboundSchema),
+    platforms: z.array(z.lazy(() => Platforms$inboundSchema)),
+  })
+);
 
 export function networkPartnerFromJSON(
   jsonString: string,

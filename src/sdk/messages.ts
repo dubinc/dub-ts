@@ -10,7 +10,7 @@ import { unwrapAsync } from "../types/fp.js";
 
 export class Messages extends ClientSDK {
   /**
-   * List all messages
+   * List messages
    *
    * @remarks
    * Retrieve a paginated list of direct messages between your partner program and its partners, newest first.

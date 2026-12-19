@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -39,10 +39,12 @@ export const UnbanPartnerRequestBody$outboundSchema: z.ZodType<
   UnbanPartnerRequestBody$Outbound,
   z.ZodTypeDef,
   UnbanPartnerRequestBody
-> = z.object({
-  partnerId: z.nullable(z.string()).optional(),
-  tenantId: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    partnerId: z.nullable(z.string()).optional(),
+    tenantId: z.nullable(z.string()).optional(),
+  })
+);
 
 export function unbanPartnerRequestBodyToJSON(
   unbanPartnerRequestBody: UnbanPartnerRequestBody,
@@ -57,9 +59,11 @@ export const UnbanPartnerResponseBody$inboundSchema: z.ZodType<
   UnbanPartnerResponseBody,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  partnerId: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    partnerId: z.string(),
+  })
+);
 
 export function unbanPartnerResponseBodyFromJSON(
   jsonString: string,

@@ -29,7 +29,7 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * List all tags
+ * List tags
  *
  * @remarks
  * Retrieve a paginated list of tags for the authenticated workspace.

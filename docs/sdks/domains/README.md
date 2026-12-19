@@ -4,7 +4,7 @@
 
 ### Available Operations
 
-* [list](#list) - List all domains
+* [list](#list) - List domains
 * [create](#create) - Create a domain
 * [delete](#delete) - Delete a domain
 * [update](#update) - Update a domain
