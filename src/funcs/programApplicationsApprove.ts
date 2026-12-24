@@ -27,7 +27,7 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * Approve a partner application
+ * Approve a program application
  *
  * @remarks
  * Approve a pending partner application to your program. The partner will be enrolled in the specified group and notified of the approval.

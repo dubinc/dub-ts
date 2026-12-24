@@ -6,10 +6,12 @@
 import { ListPayoutsMode } from "dub/models/operations";
 
 let value: ListPayoutsMode = "internal";
+
+// Open enum: unrecognized values are captured as Unrecognized<string>
 ```
 
 ## Values
 
 ```typescript
-"internal" | "external"
+"internal" | "external" | Unrecognized<string>
 ```

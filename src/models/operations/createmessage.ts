@@ -3,8 +3,9 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
-import { ClosedEnum } from "../../types/enums.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -43,9 +44,7 @@ export const CreateMessageSourceType = {
 /**
  * Whether your program or the partner sent the message.
  */
-export type CreateMessageSourceType = ClosedEnum<
-  typeof CreateMessageSourceType
->;
+export type CreateMessageSourceType = OpenEnum<typeof CreateMessageSourceType>;
 
 /**
  * The partner in the conversation. `email` is `null` for partners from the network who haven't joined your program.
@@ -102,11 +101,13 @@ export const CreateMessageRequestBody$outboundSchema: z.ZodType<
   CreateMessageRequestBody$Outbound,
   z.ZodTypeDef,
   CreateMessageRequestBody
-> = z.object({
-  partnerId: z.nullable(z.string()).optional(),
-  tenantId: z.nullable(z.string()).optional(),
-  text: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    partnerId: z.nullable(z.string()).optional(),
+    tenantId: z.nullable(z.string()).optional(),
+    text: z.string(),
+  })
+);
 
 export function createMessageRequestBodyToJSON(
   createMessageRequestBody: CreateMessageRequestBody,
@@ -121,12 +122,14 @@ export const CreateMessageAttachments$inboundSchema: z.ZodType<
   CreateMessageAttachments,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string(),
-  size: z.number(),
-  type: z.string(),
-  url: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string(),
+    size: z.number(),
+    type: z.string(),
+    url: z.string(),
+  })
+);
 
 export function createMessageAttachmentsFromJSON(
   jsonString: string,
@@ -139,21 +142,27 @@ export function createMessageAttachmentsFromJSON(
 }
 
 /** @internal */
-export const CreateMessageSourceType$inboundSchema: z.ZodNativeEnum<
-  typeof CreateMessageSourceType
-> = z.nativeEnum(CreateMessageSourceType);
+export const CreateMessageSourceType$inboundSchema: z.ZodType<
+  CreateMessageSourceType,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(CreateMessageSourceType)
+);
 
 /** @internal */
 export const CreateMessagePartner$inboundSchema: z.ZodType<
   CreateMessagePartner,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.string(),
-  name: z.string(),
-  email: z.nullable(z.string()),
-  image: z.nullable(z.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    name: z.string(),
+    email: z.nullable(z.string()),
+    image: z.nullable(z.string()),
+  })
+);
 
 export function createMessagePartnerFromJSON(
   jsonString: string,
@@ -170,17 +179,19 @@ export const CreateMessageResponseBody$inboundSchema: z.ZodType<
   CreateMessageResponseBody,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.string(),
-  text: z.string(),
-  readInApp: z.nullable(z.string()),
-  readInEmail: z.nullable(z.string()),
-  createdAt: z.string(),
-  updatedAt: z.string(),
-  attachments: z.array(z.lazy(() => CreateMessageAttachments$inboundSchema)),
-  sourceType: CreateMessageSourceType$inboundSchema,
-  partner: z.lazy(() => CreateMessagePartner$inboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    text: z.string(),
+    readInApp: z.nullable(z.string()),
+    readInEmail: z.nullable(z.string()),
+    createdAt: z.string(),
+    updatedAt: z.string(),
+    attachments: z.array(z.lazy(() => CreateMessageAttachments$inboundSchema)),
+    sourceType: CreateMessageSourceType$inboundSchema,
+    partner: z.lazy(() => CreateMessagePartner$inboundSchema),
+  })
+);
 
 export function createMessageResponseBodyFromJSON(
   jsonString: string,

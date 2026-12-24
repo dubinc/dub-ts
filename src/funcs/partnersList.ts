@@ -28,7 +28,7 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * List all partners
+ * List partners
  *
  * @remarks
  * List all partners for a partner program.

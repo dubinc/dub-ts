@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -94,19 +94,21 @@ export const WebhookEvent$inboundSchema: z.ZodType<
   WebhookEvent,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  LinkWebhookEvent$inboundSchema,
-  LinkClickedEvent$inboundSchema,
-  LeadCreatedEvent$inboundSchema,
-  SaleCreatedEvent$inboundSchema,
-  PartnerEnrolledEvent$inboundSchema,
-  ProgramApplicationSubmittedEvent$inboundSchema,
-  ProgramApplicationCreatedEvent$inboundSchema,
-  PartnerMergedEvent$inboundSchema,
-  CommissionCreatedEvent$inboundSchema,
-  DiscountCodeWebhookEvent$inboundSchema,
-  MessageReceivedEvent$inboundSchema,
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    LinkWebhookEvent$inboundSchema,
+    LinkClickedEvent$inboundSchema,
+    LeadCreatedEvent$inboundSchema,
+    SaleCreatedEvent$inboundSchema,
+    PartnerEnrolledEvent$inboundSchema,
+    ProgramApplicationSubmittedEvent$inboundSchema,
+    ProgramApplicationCreatedEvent$inboundSchema,
+    PartnerMergedEvent$inboundSchema,
+    CommissionCreatedEvent$inboundSchema,
+    DiscountCodeWebhookEvent$inboundSchema,
+    MessageReceivedEvent$inboundSchema,
+  ])
+);
 /** @internal */
 export type WebhookEvent$Outbound =
   | LinkWebhookEvent$Outbound
@@ -126,19 +128,21 @@ export const WebhookEvent$outboundSchema: z.ZodType<
   WebhookEvent$Outbound,
   z.ZodTypeDef,
   WebhookEvent
-> = z.union([
-  LinkWebhookEvent$outboundSchema,
-  LinkClickedEvent$outboundSchema,
-  LeadCreatedEvent$outboundSchema,
-  SaleCreatedEvent$outboundSchema,
-  PartnerEnrolledEvent$outboundSchema,
-  ProgramApplicationSubmittedEvent$outboundSchema,
-  ProgramApplicationCreatedEvent$outboundSchema,
-  PartnerMergedEvent$outboundSchema,
-  CommissionCreatedEvent$outboundSchema,
-  DiscountCodeWebhookEvent$outboundSchema,
-  MessageReceivedEvent$outboundSchema,
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    LinkWebhookEvent$outboundSchema,
+    LinkClickedEvent$outboundSchema,
+    LeadCreatedEvent$outboundSchema,
+    SaleCreatedEvent$outboundSchema,
+    PartnerEnrolledEvent$outboundSchema,
+    ProgramApplicationSubmittedEvent$outboundSchema,
+    ProgramApplicationCreatedEvent$outboundSchema,
+    PartnerMergedEvent$outboundSchema,
+    CommissionCreatedEvent$outboundSchema,
+    DiscountCodeWebhookEvent$outboundSchema,
+    MessageReceivedEvent$outboundSchema,
+  ])
+);
 
 export function webhookEventToJSON(webhookEvent: WebhookEvent): string {
   return JSON.stringify(WebhookEvent$outboundSchema.parse(webhookEvent));

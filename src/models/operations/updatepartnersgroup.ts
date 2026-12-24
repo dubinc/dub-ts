@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -49,12 +49,14 @@ export const UpdatePartnersGroupRequestBody$outboundSchema: z.ZodType<
   UpdatePartnersGroupRequestBody$Outbound,
   z.ZodTypeDef,
   UpdatePartnersGroupRequestBody
-> = z.object({
-  partnerIds: z.array(z.string()).optional(),
-  tenantIds: z.array(z.string()).optional(),
-  groupId: z.string(),
-  disableGroupMove: z.boolean().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    partnerIds: z.array(z.string()).optional(),
+    tenantIds: z.array(z.string()).optional(),
+    groupId: z.string(),
+    disableGroupMove: z.boolean().optional(),
+  })
+);
 
 export function updatePartnersGroupRequestBodyToJSON(
   updatePartnersGroupRequestBody: UpdatePartnersGroupRequestBody,
@@ -71,9 +73,11 @@ export const UpdatePartnersGroupResponseBody$inboundSchema: z.ZodType<
   UpdatePartnersGroupResponseBody,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  count: z.number(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    count: z.number(),
+  })
+);
 
 export function updatePartnersGroupResponseBodyFromJSON(
   jsonString: string,

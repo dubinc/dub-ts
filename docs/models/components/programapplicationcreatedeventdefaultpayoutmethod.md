@@ -8,10 +8,12 @@ The partner's default payout method. Connect: Bank account payouts via Stripe Co
 import { ProgramApplicationCreatedEventDefaultPayoutMethod } from "dub/models/components";
 
 let value: ProgramApplicationCreatedEventDefaultPayoutMethod = "connect";
+
+// Open enum: unrecognized values are captured as Unrecognized<string>
 ```
 
 ## Values
 
 ```typescript
-"connect" | "stablecoin" | "paypal" | "tremendous"
+"connect" | "stablecoin" | "paypal" | "tremendous" | "wire" | Unrecognized<string>
 ```

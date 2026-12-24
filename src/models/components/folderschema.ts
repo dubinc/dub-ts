@@ -3,8 +3,9 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
-import { ClosedEnum } from "../../types/enums.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -12,7 +13,7 @@ export const Type = {
   Default: "default",
   Mega: "mega",
 } as const;
-export type Type = ClosedEnum<typeof Type>;
+export type Type = OpenEnum<typeof Type>;
 
 /**
  * The workspace-level access level settings for the folder. Default is `write` which allows full access to the folder for all team members. The other options are `read` (view-only access) and `null` (no access) and are only available on Business plans and above.
@@ -24,7 +25,7 @@ export const AccessLevel = {
 /**
  * The workspace-level access level settings for the folder. Default is `write` which allows full access to the folder for all team members. The other options are `read` (view-only access) and `null` (no access) and are only available on Business plans and above.
  */
-export type AccessLevel = ClosedEnum<typeof AccessLevel>;
+export type AccessLevel = OpenEnum<typeof AccessLevel>;
 
 export type FolderSchema = {
   /**
@@ -55,28 +56,32 @@ export type FolderSchema = {
 };
 
 /** @internal */
-export const Type$inboundSchema: z.ZodNativeEnum<typeof Type> = z.nativeEnum(
-  Type,
-);
+export const Type$inboundSchema: z.ZodType<Type, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Type));
 
 /** @internal */
-export const AccessLevel$inboundSchema: z.ZodNativeEnum<typeof AccessLevel> = z
-  .nativeEnum(AccessLevel);
+export const AccessLevel$inboundSchema: z.ZodType<
+  AccessLevel,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(AccessLevel));
 
 /** @internal */
 export const FolderSchema$inboundSchema: z.ZodType<
   FolderSchema,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.string(),
-  name: z.string(),
-  description: z.nullable(z.string()),
-  type: Type$inboundSchema,
-  accessLevel: z.nullable(AccessLevel$inboundSchema.default("write")),
-  createdAt: z.string(),
-  updatedAt: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    name: z.string(),
+    description: z.nullable(z.string()),
+    type: Type$inboundSchema,
+    accessLevel: z.nullable(AccessLevel$inboundSchema.default("write")),
+    createdAt: z.string(),
+    updatedAt: z.string(),
+  })
+);
 
 export function folderSchemaFromJSON(
   jsonString: string,

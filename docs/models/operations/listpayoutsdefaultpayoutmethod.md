@@ -7,11 +7,13 @@ The partner's default payout method. Connect: Bank account payouts via Stripe Co
 ```typescript
 import { ListPayoutsDefaultPayoutMethod } from "dub/models/operations";
 
-let value: ListPayoutsDefaultPayoutMethod = "connect";
+let value: ListPayoutsDefaultPayoutMethod = "stablecoin";
+
+// Open enum: unrecognized values are captured as Unrecognized<string>
 ```
 
 ## Values
 
 ```typescript
-"connect" | "stablecoin" | "paypal" | "tremendous"
+"connect" | "stablecoin" | "paypal" | "tremendous" | "wire" | Unrecognized<string>
 ```

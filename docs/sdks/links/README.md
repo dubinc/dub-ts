@@ -4,9 +4,9 @@
 
 ### Available Operations
 
-* [list](#list) - List all links
+* [list](#list) - List links
 * [create](#create) - Create a link
-* [count](#count) - Retrieve links count
+* [count](#count) - Count links
 * [get](#get) - Retrieve a link
 * [delete](#delete) - Delete a link
 * [update](#update) - Update a link
@@ -734,7 +734,7 @@ run();
 
 ## upsert
 
-Upsert a link for the authenticated workspace by its URL. If a link with the same URL already exists, return it (or update it if there are any changes). Otherwise, a new link will be created.
+Upsert a link for the authenticated workspace by its URL. If a link with the same URL already exists, return it (or update it if there are any changes). Otherwise, a new link will be created. If you pass a `partnerId` (or a `programId` with a `tenantId`), a link of that partner is matched first, then a link that has no partner. Links of other partners are not matched. If you pass a `tenantId` without a `programId`, a partner's link is matched only if the link has that `tenantId`, or if the link has no `tenantId` and its partner has it.
 
 ### Example Usage
 

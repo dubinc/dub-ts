@@ -8,10 +8,12 @@ The partner's network status on Dub.
 import { NetworkStatus } from "dub/models/operations";
 
 let value: NetworkStatus = "draft";
+
+// Open enum: unrecognized values are captured as Unrecognized<string>
 ```
 
 ## Values
 
 ```typescript
-"draft" | "submitted" | "approved" | "rejected" | "trusted" | "banned"
+"draft" | "submitted" | "approved" | "rejected" | "trusted" | "banned" | Unrecognized<string>
 ```

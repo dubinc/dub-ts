@@ -8,10 +8,12 @@ The partner's monthly traffic.
 import { MonthlyTraffic } from "dub/models/components";
 
 let value: MonthlyTraffic = "OneHundredThousandPlus";
+
+// Open enum: unrecognized values are captured as Unrecognized<string>
 ```
 
 ## Values
 
 ```typescript
-"ZeroToOneThousand" | "OneThousandToTenThousand" | "TenThousandToFiftyThousand" | "FiftyThousandToOneHundredThousand" | "OneHundredThousandPlus"
+"ZeroToOneThousand" | "OneThousandToTenThousand" | "TenThousandToFiftyThousand" | "FiftyThousandToOneHundredThousand" | "OneHundredThousandPlus" | Unrecognized<string>
 ```

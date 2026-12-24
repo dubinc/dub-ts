@@ -3,8 +3,9 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
-import { ClosedEnum } from "../../types/enums.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -23,7 +24,7 @@ export const Continent = {
 /**
  * The 2-letter ISO 3166-1 code representing the continent associated with the location of the user.
  */
-export type Continent = ClosedEnum<typeof Continent>;
+export type Continent = OpenEnum<typeof Continent>;
 
 export type AnalyticsContinents = {
   /**
@@ -49,21 +50,26 @@ export type AnalyticsContinents = {
 };
 
 /** @internal */
-export const Continent$inboundSchema: z.ZodNativeEnum<typeof Continent> = z
-  .nativeEnum(Continent);
+export const Continent$inboundSchema: z.ZodType<
+  Continent,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Continent));
 
 /** @internal */
 export const AnalyticsContinents$inboundSchema: z.ZodType<
   AnalyticsContinents,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  continent: Continent$inboundSchema,
-  clicks: z.number().default(0),
-  leads: z.number().default(0),
-  sales: z.number().default(0),
-  saleAmount: z.number().default(0),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    continent: Continent$inboundSchema,
+    clicks: z.number().default(0),
+    leads: z.number().default(0),
+    sales: z.number().default(0),
+    saleAmount: z.number().default(0),
+  })
+);
 
 export function analyticsContinentsFromJSON(
   jsonString: string,

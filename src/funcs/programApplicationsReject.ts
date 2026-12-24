@@ -27,7 +27,7 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * Reject a partner application
+ * Reject a program application
  *
  * @remarks
  * Reject a pending partner application to your program. The partner will be notified via email that their application was not approved.

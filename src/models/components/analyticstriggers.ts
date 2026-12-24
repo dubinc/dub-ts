@@ -3,8 +3,9 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
-import { ClosedEnum } from "../../types/enums.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,7 +22,7 @@ export const Trigger = {
 /**
  * The type of trigger method: link click, QR scan, page view, deep link or direct attribution
  */
-export type Trigger = ClosedEnum<typeof Trigger>;
+export type Trigger = OpenEnum<typeof Trigger>;
 
 export type AnalyticsTriggers = {
   /**
@@ -47,21 +48,23 @@ export type AnalyticsTriggers = {
 };
 
 /** @internal */
-export const Trigger$inboundSchema: z.ZodNativeEnum<typeof Trigger> = z
-  .nativeEnum(Trigger);
+export const Trigger$inboundSchema: z.ZodType<Trigger, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Trigger));
 
 /** @internal */
 export const AnalyticsTriggers$inboundSchema: z.ZodType<
   AnalyticsTriggers,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  trigger: Trigger$inboundSchema,
-  clicks: z.number().default(0),
-  leads: z.number().default(0),
-  sales: z.number().default(0),
-  saleAmount: z.number().default(0),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    trigger: Trigger$inboundSchema,
+    clicks: z.number().default(0),
+    leads: z.number().default(0),
+    sales: z.number().default(0),
+    saleAmount: z.number().default(0),
+  })
+);
 
 export function analyticsTriggersFromJSON(
   jsonString: string,

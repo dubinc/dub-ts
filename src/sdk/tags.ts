@@ -13,7 +13,7 @@ import { unwrapAsync } from "../types/fp.js";
 
 export class Tags extends ClientSDK {
   /**
-   * List all tags
+   * List tags
    *
    * @remarks
    * Retrieve a paginated list of tags for the authenticated workspace.

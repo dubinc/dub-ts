@@ -3,8 +3,9 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
-import { ClosedEnum } from "../../types/enums.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -18,7 +19,7 @@ export const ProfileType = {
 /**
  * The partner's profile type on Dub.
  */
-export type ProfileType = ClosedEnum<typeof ProfileType>;
+export type ProfileType = OpenEnum<typeof ProfileType>;
 
 /**
  * The partner's network status on Dub.
@@ -34,7 +35,7 @@ export const NetworkStatus = {
 /**
  * The partner's network status on Dub.
  */
-export type NetworkStatus = ClosedEnum<typeof NetworkStatus>;
+export type NetworkStatus = OpenEnum<typeof NetworkStatus>;
 
 /**
  * The partner's monthly traffic.
@@ -49,7 +50,7 @@ export const MonthlyTraffic = {
 /**
  * The partner's monthly traffic.
  */
-export type MonthlyTraffic = ClosedEnum<typeof MonthlyTraffic>;
+export type MonthlyTraffic = OpenEnum<typeof MonthlyTraffic>;
 
 export const PreferredEarningStructures = {
   RevenueShare: "Revenue_Share",
@@ -58,7 +59,7 @@ export const PreferredEarningStructures = {
   PerClick: "Per_Click",
   OneTimePayment: "One_Time_Payment",
 } as const;
-export type PreferredEarningStructures = ClosedEnum<
+export type PreferredEarningStructures = OpenEnum<
   typeof PreferredEarningStructures
 >;
 
@@ -71,7 +72,7 @@ export const SalesChannels = {
   Events: "Events",
   CompanyReferrals: "Company_Referrals",
 } as const;
-export type SalesChannels = ClosedEnum<typeof SalesChannels>;
+export type SalesChannels = OpenEnum<typeof SalesChannels>;
 
 /**
  * The partner's identity verification status. Null means not yet initiated.
@@ -89,7 +90,7 @@ export const IdentityVerificationStatus = {
 /**
  * The partner's identity verification status. Null means not yet initiated.
  */
-export type IdentityVerificationStatus = ClosedEnum<
+export type IdentityVerificationStatus = OpenEnum<
   typeof IdentityVerificationStatus
 >;
 
@@ -107,7 +108,7 @@ export const Categories = {
   Consumer: "Consumer",
   Support: "Support",
 } as const;
-export type Categories = ClosedEnum<typeof Categories>;
+export type Categories = OpenEnum<typeof Categories>;
 
 export const NetworkPartnerType = {
   Website: "website",
@@ -117,7 +118,7 @@ export const NetworkPartnerType = {
   Instagram: "instagram",
   Tiktok: "tiktok",
 } as const;
-export type NetworkPartnerType = ClosedEnum<typeof NetworkPartnerType>;
+export type NetworkPartnerType = OpenEnum<typeof NetworkPartnerType>;
 
 export type Platforms = {
   type: NetworkPartnerType;
@@ -221,56 +222,82 @@ export type NetworkPartner = {
 };
 
 /** @internal */
-export const ProfileType$inboundSchema: z.ZodNativeEnum<typeof ProfileType> = z
-  .nativeEnum(ProfileType);
+export const ProfileType$inboundSchema: z.ZodType<
+  ProfileType,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(ProfileType));
 
 /** @internal */
-export const NetworkStatus$inboundSchema: z.ZodNativeEnum<
-  typeof NetworkStatus
-> = z.nativeEnum(NetworkStatus);
+export const NetworkStatus$inboundSchema: z.ZodType<
+  NetworkStatus,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(NetworkStatus));
 
 /** @internal */
-export const MonthlyTraffic$inboundSchema: z.ZodNativeEnum<
-  typeof MonthlyTraffic
-> = z.nativeEnum(MonthlyTraffic);
+export const MonthlyTraffic$inboundSchema: z.ZodType<
+  MonthlyTraffic,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(MonthlyTraffic));
 
 /** @internal */
-export const PreferredEarningStructures$inboundSchema: z.ZodNativeEnum<
-  typeof PreferredEarningStructures
-> = z.nativeEnum(PreferredEarningStructures);
+export const PreferredEarningStructures$inboundSchema: z.ZodType<
+  PreferredEarningStructures,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(PreferredEarningStructures)
+);
 
 /** @internal */
-export const SalesChannels$inboundSchema: z.ZodNativeEnum<
-  typeof SalesChannels
-> = z.nativeEnum(SalesChannels);
+export const SalesChannels$inboundSchema: z.ZodType<
+  SalesChannels,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(SalesChannels));
 
 /** @internal */
-export const IdentityVerificationStatus$inboundSchema: z.ZodNativeEnum<
-  typeof IdentityVerificationStatus
-> = z.nativeEnum(IdentityVerificationStatus);
+export const IdentityVerificationStatus$inboundSchema: z.ZodType<
+  IdentityVerificationStatus,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(IdentityVerificationStatus)
+);
 
 /** @internal */
-export const Categories$inboundSchema: z.ZodNativeEnum<typeof Categories> = z
-  .nativeEnum(Categories);
+export const Categories$inboundSchema: z.ZodType<
+  Categories,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Categories));
 
 /** @internal */
-export const NetworkPartnerType$inboundSchema: z.ZodNativeEnum<
-  typeof NetworkPartnerType
-> = z.nativeEnum(NetworkPartnerType);
+export const NetworkPartnerType$inboundSchema: z.ZodType<
+  NetworkPartnerType,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(NetworkPartnerType)
+);
 
 /** @internal */
 export const Platforms$inboundSchema: z.ZodType<
   Platforms,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  type: NetworkPartnerType$inboundSchema,
-  identifier: z.string(),
-  verifiedAt: z.nullable(z.string()),
-  subscribers: z.number().int().default(0),
-  posts: z.number().int().default(0),
-  views: z.number().int().default(0),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: NetworkPartnerType$inboundSchema,
+    identifier: z.string(),
+    verifiedAt: z.nullable(z.string()),
+    subscribers: z.number().int().default(0),
+    posts: z.number().int().default(0),
+    views: z.number().int().default(0),
+  })
+);
 
 export function platformsFromJSON(
   jsonString: string,
@@ -287,31 +314,34 @@ export const NetworkPartner$inboundSchema: z.ZodType<
   NetworkPartner,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.string(),
-  name: z.string(),
-  companyName: z.nullable(z.string()),
-  country: z.nullable(z.string()),
-  profileType: ProfileType$inboundSchema,
-  image: z.nullable(z.string()),
-  description: z.nullable(z.string()).optional(),
-  createdAt: z.string(),
-  networkStatus: NetworkStatus$inboundSchema,
-  monthlyTraffic: z.nullable(MonthlyTraffic$inboundSchema).optional(),
-  preferredEarningStructures: z.array(PreferredEarningStructures$inboundSchema)
-    .optional(),
-  salesChannels: z.array(SalesChannels$inboundSchema).optional(),
-  identityVerificationStatus: z.nullable(
-    IdentityVerificationStatus$inboundSchema,
-  ),
-  identityVerifiedAt: z.nullable(z.string()),
-  starredAt: z.nullable(z.string()),
-  invitedAt: z.nullable(z.string()),
-  ignoredAt: z.nullable(z.string()),
-  recruitedAt: z.nullable(z.string()),
-  categories: z.array(Categories$inboundSchema),
-  platforms: z.array(z.lazy(() => Platforms$inboundSchema)),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    name: z.string(),
+    companyName: z.nullable(z.string()),
+    country: z.nullable(z.string()),
+    profileType: ProfileType$inboundSchema,
+    image: z.nullable(z.string()),
+    description: z.nullable(z.string()).optional(),
+    createdAt: z.string(),
+    networkStatus: NetworkStatus$inboundSchema,
+    monthlyTraffic: z.nullable(MonthlyTraffic$inboundSchema).optional(),
+    preferredEarningStructures: z.array(
+      PreferredEarningStructures$inboundSchema,
+    ).optional(),
+    salesChannels: z.array(SalesChannels$inboundSchema).optional(),
+    identityVerificationStatus: z.nullable(
+      IdentityVerificationStatus$inboundSchema,
+    ),
+    identityVerifiedAt: z.nullable(z.string()),
+    starredAt: z.nullable(z.string()),
+    invitedAt: z.nullable(z.string()),
+    ignoredAt: z.nullable(z.string()),
+    recruitedAt: z.nullable(z.string()),
+    categories: z.array(Categories$inboundSchema),
+    platforms: z.array(z.lazy(() => Platforms$inboundSchema)),
+  })
+);
 
 export function networkPartnerFromJSON(
   jsonString: string,

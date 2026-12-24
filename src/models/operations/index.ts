@@ -32,7 +32,6 @@ export * from "./getcustomers.js";
 export * from "./getlinkinfo.js";
 export * from "./getlinks.js";
 export * from "./getlinkscount.js";
-export * from "./getqrcode.js";
 export * from "./gettags.js";
 export * from "./listbountysubmissions.js";
 export * from "./listcommissions.js";

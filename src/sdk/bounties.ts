@@ -11,7 +11,7 @@ import { unwrapAsync } from "../types/fp.js";
 
 export class Bounties extends ClientSDK {
   /**
-   * List bounty submissions
+   * List submissions for a bounty
    *
    * @remarks
    * List all submissions for a specific bounty in your partner program.
