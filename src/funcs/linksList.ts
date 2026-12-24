@@ -33,7 +33,7 @@ import {
 } from "../types/operations.js";
 
 /**
- * List all links
+ * List links
  *
  * @remarks
  * Retrieve a paginated list of links for the authenticated workspace.

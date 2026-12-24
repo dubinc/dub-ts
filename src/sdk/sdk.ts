@@ -17,7 +17,6 @@ import { Messages } from "./messages.js";
 import { Partners } from "./partners.js";
 import { Payouts } from "./payouts.js";
 import { ProgramApplications } from "./programapplications.js";
-import { QRCodes } from "./qrcodes.js";
 import { Tags } from "./tags.js";
 import { Track } from "./track.js";
 
@@ -92,11 +91,6 @@ export class Dub extends ClientSDK {
   private _embedTokens?: EmbedTokens;
   get embedTokens(): EmbedTokens {
     return (this._embedTokens ??= new EmbedTokens(this._options));
-  }
-
-  private _qrCodes?: QRCodes;
-  get qrCodes(): QRCodes {
-    return (this._qrCodes ??= new QRCodes(this._options));
   }
 
   private _bounties?: Bounties;

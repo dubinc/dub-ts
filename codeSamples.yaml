@@ -1095,28 +1095,6 @@ actions:
             }
 
             run();
-  - target: $["paths"]["/qr"]["get"]
-    update:
-      x-codeSamples:
-        - lang: typescript
-          label: getQRCode
-          source: |-
-            import { Dub } from "dub";
-
-            const dub = new Dub({
-              token: "DUB_API_KEY",
-            });
-
-            async function run() {
-              const result = await dub.qrCodes.get({
-                url: "https://needy-newsstand.biz/",
-                bgColor: "#FFFFFF",
-              });
-
-              console.log(result);
-            }
-
-            run();
   - target: $["paths"]["/tags"]["get"]
     update:
       x-codeSamples:

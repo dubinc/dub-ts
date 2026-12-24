@@ -8,10 +8,12 @@ Whether your program or the partner sent the message.
 import { SourceType } from "dub/models/components";
 
 let value: SourceType = "program";
+
+// Open enum: unrecognized values are captured as Unrecognized<string>
 ```
 
 ## Values
 
 ```typescript
-"program" | "partner"
+"program" | "partner" | Unrecognized<string>
 ```

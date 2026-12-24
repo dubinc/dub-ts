@@ -13,7 +13,7 @@ import { PageIterator, unwrapResultIterator } from "../types/operations.js";
 
 export class Customers extends ClientSDK {
   /**
-   * List all customers
+   * List customers
    *
    * @remarks
    * Retrieve a paginated list of customers for the authenticated workspace.

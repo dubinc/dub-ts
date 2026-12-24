@@ -8,10 +8,12 @@ The payment processor via which the sale was made.
 import { ResponseBodyPaymentProcessor } from "dub/models/operations";
 
 let value: ResponseBodyPaymentProcessor = "apple";
+
+// Open enum: unrecognized values are captured as Unrecognized<string>
 ```
 
 ## Values
 
 ```typescript
-"stripe" | "shopify" | "polar" | "paddle" | "apple" | "revenuecat" | "lemonsqueezy" | "dub" | "custom"
+"stripe" | "shopify" | "polar" | "paddle" | "apple" | "revenuecat" | "lemonsqueezy" | "dub" | "custom" | Unrecognized<string>
 ```

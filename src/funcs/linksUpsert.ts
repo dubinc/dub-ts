@@ -31,7 +31,7 @@ import { Result } from "../types/fp.js";
  * Upsert a link
  *
  * @remarks
- * Upsert a link for the authenticated workspace by its URL. If a link with the same URL already exists, return it (or update it if there are any changes). Otherwise, a new link will be created.
+ * Upsert a link for the authenticated workspace by its URL. If a link with the same URL already exists, return it (or update it if there are any changes). Otherwise, a new link will be created. If you pass a `partnerId` (or a `programId` with a `tenantId`), a link of that partner is matched first, then a link that has no partner. Links of other partners are not matched. If you pass a `tenantId` without a `programId`, a partner's link is matched only if the link has that `tenantId`, or if the link has no `tenantId` and its partner has it.
  */
 export function linksUpsert(
   client: DubCore,

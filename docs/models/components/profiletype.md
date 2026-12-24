@@ -8,10 +8,12 @@ The partner's profile type on Dub.
 import { ProfileType } from "dub/models/components";
 
 let value: ProfileType = "company";
+
+// Open enum: unrecognized values are captured as Unrecognized<string>
 ```
 
 ## Values
 
 ```typescript
-"individual" | "company"
+"individual" | "company" | Unrecognized<string>
 ```

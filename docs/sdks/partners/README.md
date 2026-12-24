@@ -4,12 +4,12 @@
 
 ### Available Operations
 
-* [list](#list) - List all partners
+* [list](#list) - List partners
 * [create](#create) - Create or update a partner
-* [retrieveLinks](#retrievelinks) - Retrieve a partner's links.
+* [retrieveLinks](#retrievelinks) - List links for a partner
 * [createLink](#createlink) - Create a link for a partner
 * [upsertLink](#upsertlink) - Upsert a link for a partner
-* [listNetwork](#listnetwork) - List all partners in the network
+* [listNetwork](#listnetwork) - List partners in the network
 * [analytics](#analytics) - Retrieve analytics for a partner
 * [ban](#ban) - Ban a partner
 * [unban](#unban) - Unban a partner
@@ -332,7 +332,7 @@ run();
 
 ## upsertLink
 
-Upsert a link for a partner that is enrolled in your program. If a link with the same URL already exists, return it (or update it if there are any changes). Otherwise, a new link will be created.
+Upsert a link for a partner that is enrolled in your program. If the partner already has a link with the same URL, return it (or update it if there are any changes). Otherwise, a new link will be created.
 
 ### Example Usage
 

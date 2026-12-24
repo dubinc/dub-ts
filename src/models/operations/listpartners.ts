@@ -3,8 +3,9 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
-import { ClosedEnum } from "../../types/enums.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import * as openEnums from "../../types/enums.js";
+import { ClosedEnum, OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -124,7 +125,7 @@ export const NetworkStatus = {
 /**
  * The partner's network status on Dub.
  */
-export type NetworkStatus = ClosedEnum<typeof NetworkStatus>;
+export type NetworkStatus = OpenEnum<typeof NetworkStatus>;
 
 /**
  * The partner's default payout method. Connect: Bank account payouts via Stripe Connect; Stablecoin: USDC payouts directly to a crypto wallet; PayPal: Payouts via PayPal
@@ -134,11 +135,12 @@ export const DefaultPayoutMethod = {
   Stablecoin: "stablecoin",
   Paypal: "paypal",
   Tremendous: "tremendous",
+  Wire: "wire",
 } as const;
 /**
  * The partner's default payout method. Connect: Bank account payouts via Stripe Connect; Stablecoin: USDC payouts directly to a crypto wallet; PayPal: Payouts via PayPal
  */
-export type DefaultPayoutMethod = ClosedEnum<typeof DefaultPayoutMethod>;
+export type DefaultPayoutMethod = OpenEnum<typeof DefaultPayoutMethod>;
 
 /**
  * The status of the partner's enrollment in the program.
@@ -156,7 +158,7 @@ export const ListPartnersStatus = {
 /**
  * The status of the partner's enrollment in the program.
  */
-export type ListPartnersStatus = ClosedEnum<typeof ListPartnersStatus>;
+export type ListPartnersStatus = OpenEnum<typeof ListPartnersStatus>;
 
 export type Links = {
   /**
@@ -215,7 +217,7 @@ export const BannedReason = {
 /**
  * If the partner was banned from the program, this is the reason for the ban.
  */
-export type BannedReason = ClosedEnum<typeof BannedReason>;
+export type BannedReason = OpenEnum<typeof BannedReason>;
 
 /**
  * Preset reason when the application was rejected.
@@ -229,7 +231,7 @@ export const ListPartnersRejectionReason = {
 /**
  * Preset reason when the application was rejected.
  */
-export type ListPartnersRejectionReason = ClosedEnum<
+export type ListPartnersRejectionReason = OpenEnum<
   typeof ListPartnersRejectionReason
 >;
 
@@ -451,17 +453,23 @@ export type ListPartnersResponseBody = {
 /** @internal */
 export const ListPartnersQueryParamStatus$outboundSchema: z.ZodNativeEnum<
   typeof ListPartnersQueryParamStatus
-> = z.nativeEnum(ListPartnersQueryParamStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ListPartnersQueryParamStatus)
+);
 
 /** @internal */
 export const ListPartnersQueryParamSortBy$outboundSchema: z.ZodNativeEnum<
   typeof ListPartnersQueryParamSortBy
-> = z.nativeEnum(ListPartnersQueryParamSortBy);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ListPartnersQueryParamSortBy)
+);
 
 /** @internal */
 export const ListPartnersQueryParamSortOrder$outboundSchema: z.ZodNativeEnum<
   typeof ListPartnersQueryParamSortOrder
-> = z.nativeEnum(ListPartnersQueryParamSortOrder);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ListPartnersQueryParamSortOrder)
+);
 
 /** @internal */
 export type ListPartnersRequest$Outbound = {
@@ -482,20 +490,22 @@ export const ListPartnersRequest$outboundSchema: z.ZodType<
   ListPartnersRequest$Outbound,
   z.ZodTypeDef,
   ListPartnersRequest
-> = z.object({
-  groupId: z.string().optional(),
-  status: ListPartnersQueryParamStatus$outboundSchema.optional(),
-  country: z.string().optional(),
-  sortBy: ListPartnersQueryParamSortBy$outboundSchema.default(
-    "totalSaleAmount",
-  ),
-  sortOrder: ListPartnersQueryParamSortOrder$outboundSchema.default("desc"),
-  email: z.string().optional(),
-  tenantId: z.string().optional(),
-  search: z.string().optional(),
-  page: z.number().int().optional(),
-  pageSize: z.number().int().default(100),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    groupId: z.string().optional(),
+    status: ListPartnersQueryParamStatus$outboundSchema.optional(),
+    country: z.string().optional(),
+    sortBy: ListPartnersQueryParamSortBy$outboundSchema.default(
+      "totalSaleAmount",
+    ),
+    sortOrder: ListPartnersQueryParamSortOrder$outboundSchema.default("desc"),
+    email: z.string().optional(),
+    tenantId: z.string().optional(),
+    search: z.string().optional(),
+    page: z.number().int().optional(),
+    pageSize: z.number().int().default(100),
+  })
+);
 
 export function listPartnersRequestToJSON(
   listPartnersRequest: ListPartnersRequest,
@@ -506,34 +516,46 @@ export function listPartnersRequestToJSON(
 }
 
 /** @internal */
-export const NetworkStatus$inboundSchema: z.ZodNativeEnum<
-  typeof NetworkStatus
-> = z.nativeEnum(NetworkStatus);
+export const NetworkStatus$inboundSchema: z.ZodType<
+  NetworkStatus,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(NetworkStatus));
 
 /** @internal */
-export const DefaultPayoutMethod$inboundSchema: z.ZodNativeEnum<
-  typeof DefaultPayoutMethod
-> = z.nativeEnum(DefaultPayoutMethod);
+export const DefaultPayoutMethod$inboundSchema: z.ZodType<
+  DefaultPayoutMethod,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(DefaultPayoutMethod)
+);
 
 /** @internal */
-export const ListPartnersStatus$inboundSchema: z.ZodNativeEnum<
-  typeof ListPartnersStatus
-> = z.nativeEnum(ListPartnersStatus);
+export const ListPartnersStatus$inboundSchema: z.ZodType<
+  ListPartnersStatus,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ListPartnersStatus)
+);
 
 /** @internal */
-export const Links$inboundSchema: z.ZodType<Links, z.ZodTypeDef, unknown> = z
-  .object({
-    id: z.string(),
-    domain: z.string(),
-    key: z.string(),
-    shortLink: z.string(),
-    url: z.string(),
-    clicks: z.number().default(0),
-    leads: z.number().default(0),
-    conversions: z.number().default(0),
-    sales: z.number().default(0),
-    saleAmount: z.number().default(0),
-  });
+export const Links$inboundSchema: z.ZodType<Links, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: z.string(),
+      domain: z.string(),
+      key: z.string(),
+      shortLink: z.string(),
+      url: z.string(),
+      clicks: z.number().default(0),
+      leads: z.number().default(0),
+      conversions: z.number().default(0),
+      sales: z.number().default(0),
+      saleAmount: z.number().default(0),
+    })
+  );
 
 export function linksFromJSON(
   jsonString: string,
@@ -546,24 +568,33 @@ export function linksFromJSON(
 }
 
 /** @internal */
-export const BannedReason$inboundSchema: z.ZodNativeEnum<typeof BannedReason> =
-  z.nativeEnum(BannedReason);
+export const BannedReason$inboundSchema: z.ZodType<
+  BannedReason,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(BannedReason));
 
 /** @internal */
-export const ListPartnersRejectionReason$inboundSchema: z.ZodNativeEnum<
-  typeof ListPartnersRejectionReason
-> = z.nativeEnum(ListPartnersRejectionReason);
+export const ListPartnersRejectionReason$inboundSchema: z.ZodType<
+  ListPartnersRejectionReason,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(ListPartnersRejectionReason)
+);
 
 /** @internal */
 export const Application$inboundSchema: z.ZodType<
   Application,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  rejectionReason: z.nullable(ListPartnersRejectionReason$inboundSchema),
-  rejectionNote: z.nullable(z.string()),
-  reviewedAt: z.nullable(z.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    rejectionReason: z.nullable(ListPartnersRejectionReason$inboundSchema),
+    rejectionNote: z.nullable(z.string()),
+    reviewedAt: z.nullable(z.string()),
+  })
+);
 
 export function applicationFromJSON(
   jsonString: string,
@@ -576,11 +607,13 @@ export function applicationFromJSON(
 }
 
 /** @internal */
-export const Tags$inboundSchema: z.ZodType<Tags, z.ZodTypeDef, unknown> = z
-  .object({
-    id: z.string(),
-    name: z.string(),
-  });
+export const Tags$inboundSchema: z.ZodType<Tags, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: z.string(),
+      name: z.string(),
+    })
+  );
 
 export function tagsFromJSON(
   jsonString: string,
@@ -597,60 +630,62 @@ export const ListPartnersResponseBody$inboundSchema: z.ZodType<
   ListPartnersResponseBody,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.string(),
-  name: z.string(),
-  username: z.nullable(z.string()),
-  email: z.nullable(z.string()),
-  image: z.nullable(z.string()),
-  description: z.nullable(z.string()).optional(),
-  country: z.nullable(z.string()),
-  companyName: z.nullable(z.string()),
-  networkStatus: NetworkStatus$inboundSchema,
-  defaultPayoutMethod: z.nullable(DefaultPayoutMethod$inboundSchema),
-  paypalEmail: z.nullable(z.string()),
-  stripeConnectId: z.nullable(z.string()),
-  payoutsEnabledAt: z.nullable(z.string()),
-  identityVerifiedAt: z.nullable(z.string()),
-  programId: z.string(),
-  groupId: z.nullable(z.string()).optional(),
-  partnerId: z.string(),
-  tenantId: z.nullable(z.string()),
-  createdAt: z.string(),
-  status: ListPartnersStatus$inboundSchema,
-  links: z.nullable(z.array(z.lazy(() => Links$inboundSchema))),
-  totalCommissions: z.number().default(0),
-  clickRewardId: z.nullable(z.string()).optional(),
-  leadRewardId: z.nullable(z.string()).optional(),
-  saleRewardId: z.nullable(z.string()).optional(),
-  referralRewardId: z.nullable(z.string()).optional(),
-  customRewardId: z.nullable(z.string()).optional(),
-  discountId: z.nullable(z.string()).optional(),
-  applicationId: z.nullable(z.string()).optional(),
-  bannedAt: z.nullable(z.string()).optional(),
-  bannedReason: z.nullable(BannedReason$inboundSchema).optional(),
-  application: z.nullable(z.lazy(() => Application$inboundSchema)).optional(),
-  tags: z.array(z.lazy(() => Tags$inboundSchema)).optional(),
-  totalClicks: z.number().default(0),
-  totalLeads: z.number().default(0),
-  totalConversions: z.number().default(0),
-  totalSales: z.number().default(0),
-  totalSaleAmount: z.number().default(0),
-  netRevenue: z.number().default(0),
-  earningsPerClick: z.nullable(z.number()).optional(),
-  averageLifetimeValue: z.nullable(z.number()).optional(),
-  clickToLeadRate: z.nullable(z.number()).optional(),
-  clickToConversionRate: z.nullable(z.number()).optional(),
-  leadToConversionRate: z.nullable(z.number()).optional(),
-  returnOnAdSpend: z.nullable(z.number()).optional(),
-  website: z.nullable(z.string()).optional(),
-  youtube: z.nullable(z.string()).optional(),
-  twitter: z.nullable(z.string()).optional(),
-  linkedin: z.nullable(z.string()).optional(),
-  instagram: z.nullable(z.string()).optional(),
-  tiktok: z.nullable(z.string()).optional(),
-  trustedAt: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    name: z.string(),
+    username: z.nullable(z.string()),
+    email: z.nullable(z.string()),
+    image: z.nullable(z.string()),
+    description: z.nullable(z.string()).optional(),
+    country: z.nullable(z.string()),
+    companyName: z.nullable(z.string()),
+    networkStatus: NetworkStatus$inboundSchema,
+    defaultPayoutMethod: z.nullable(DefaultPayoutMethod$inboundSchema),
+    paypalEmail: z.nullable(z.string()),
+    stripeConnectId: z.nullable(z.string()),
+    payoutsEnabledAt: z.nullable(z.string()),
+    identityVerifiedAt: z.nullable(z.string()),
+    programId: z.string(),
+    groupId: z.nullable(z.string()).optional(),
+    partnerId: z.string(),
+    tenantId: z.nullable(z.string()),
+    createdAt: z.string(),
+    status: ListPartnersStatus$inboundSchema,
+    links: z.nullable(z.array(z.lazy(() => Links$inboundSchema))),
+    totalCommissions: z.number().default(0),
+    clickRewardId: z.nullable(z.string()).optional(),
+    leadRewardId: z.nullable(z.string()).optional(),
+    saleRewardId: z.nullable(z.string()).optional(),
+    referralRewardId: z.nullable(z.string()).optional(),
+    customRewardId: z.nullable(z.string()).optional(),
+    discountId: z.nullable(z.string()).optional(),
+    applicationId: z.nullable(z.string()).optional(),
+    bannedAt: z.nullable(z.string()).optional(),
+    bannedReason: z.nullable(BannedReason$inboundSchema).optional(),
+    application: z.nullable(z.lazy(() => Application$inboundSchema)).optional(),
+    tags: z.array(z.lazy(() => Tags$inboundSchema)).optional(),
+    totalClicks: z.number().default(0),
+    totalLeads: z.number().default(0),
+    totalConversions: z.number().default(0),
+    totalSales: z.number().default(0),
+    totalSaleAmount: z.number().default(0),
+    netRevenue: z.number().default(0),
+    earningsPerClick: z.nullable(z.number()).optional(),
+    averageLifetimeValue: z.nullable(z.number()).optional(),
+    clickToLeadRate: z.nullable(z.number()).optional(),
+    clickToConversionRate: z.nullable(z.number()).optional(),
+    leadToConversionRate: z.nullable(z.number()).optional(),
+    returnOnAdSpend: z.nullable(z.number()).optional(),
+    website: z.nullable(z.string()).optional(),
+    youtube: z.nullable(z.string()).optional(),
+    twitter: z.nullable(z.string()).optional(),
+    linkedin: z.nullable(z.string()).optional(),
+    instagram: z.nullable(z.string()).optional(),
+    tiktok: z.nullable(z.string()).optional(),
+    trustedAt: z.nullable(z.string()).optional(),
+  })
+);
 
 export function listPartnersResponseBodyFromJSON(
   jsonString: string,

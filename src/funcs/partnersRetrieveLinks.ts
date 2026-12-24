@@ -28,7 +28,7 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * Retrieve a partner's links.
+ * List links for a partner
  *
  * @remarks
  * Retrieve a partner's links by their partner ID or tenant ID.

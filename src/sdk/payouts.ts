@@ -9,7 +9,7 @@ import { unwrapAsync } from "../types/fp.js";
 
 export class Payouts extends ClientSDK {
   /**
-   * List all payouts
+   * List payouts
    *
    * @remarks
    * Retrieve a paginated list of payouts for your partner program.

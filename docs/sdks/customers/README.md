@@ -4,7 +4,7 @@
 
 ### Available Operations
 
-* [list](#list) - List all customers
+* [list](#list) - List customers
 * [get](#get) - Retrieve a customer
 * [delete](#delete) - Delete a customer
 * [update](#update) - Update a customer

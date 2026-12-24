@@ -8,10 +8,12 @@ Whether your program or the partner sent the message.
 import { ListMessagesSourceType } from "dub/models/operations";
 
 let value: ListMessagesSourceType = "partner";
+
+// Open enum: unrecognized values are captured as Unrecognized<string>
 ```
 
 ## Values
 
 ```typescript
-"program" | "partner"
+"program" | "partner" | Unrecognized<string>
 ```

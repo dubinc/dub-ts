@@ -3,8 +3,9 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
-import { ClosedEnum } from "../../types/enums.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -24,7 +25,7 @@ export const LinkTagSchemaColor = {
 /**
  * The color of the tag.
  */
-export type LinkTagSchemaColor = ClosedEnum<typeof LinkTagSchemaColor>;
+export type LinkTagSchemaColor = OpenEnum<typeof LinkTagSchemaColor>;
 
 export type LinkTagSchema = {
   /**
@@ -42,24 +43,34 @@ export type LinkTagSchema = {
 };
 
 /** @internal */
-export const LinkTagSchemaColor$inboundSchema: z.ZodNativeEnum<
-  typeof LinkTagSchemaColor
-> = z.nativeEnum(LinkTagSchemaColor);
+export const LinkTagSchemaColor$inboundSchema: z.ZodType<
+  LinkTagSchemaColor,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(LinkTagSchemaColor)
+);
 /** @internal */
-export const LinkTagSchemaColor$outboundSchema: z.ZodNativeEnum<
-  typeof LinkTagSchemaColor
-> = LinkTagSchemaColor$inboundSchema;
+export const LinkTagSchemaColor$outboundSchema: z.ZodType<
+  string,
+  z.ZodTypeDef,
+  LinkTagSchemaColor
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(LinkTagSchemaColor)
+);
 
 /** @internal */
 export const LinkTagSchema$inboundSchema: z.ZodType<
   LinkTagSchema,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.string(),
-  name: z.string(),
-  color: LinkTagSchemaColor$inboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    name: z.string(),
+    color: LinkTagSchemaColor$inboundSchema,
+  })
+);
 /** @internal */
 export type LinkTagSchema$Outbound = {
   id: string;
@@ -72,11 +83,13 @@ export const LinkTagSchema$outboundSchema: z.ZodType<
   LinkTagSchema$Outbound,
   z.ZodTypeDef,
   LinkTagSchema
-> = z.object({
-  id: z.string(),
-  name: z.string(),
-  color: LinkTagSchemaColor$outboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    name: z.string(),
+    color: LinkTagSchemaColor$outboundSchema,
+  })
+);
 
 export function linkTagSchemaToJSON(linkTagSchema: LinkTagSchema): string {
   return JSON.stringify(LinkTagSchema$outboundSchema.parse(linkTagSchema));

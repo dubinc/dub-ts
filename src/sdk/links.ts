@@ -20,7 +20,7 @@ import { PageIterator, unwrapResultIterator } from "../types/operations.js";
 
 export class Links extends ClientSDK {
   /**
-   * List all links
+   * List links
    *
    * @remarks
    * Retrieve a paginated list of links for the authenticated workspace.
@@ -54,7 +54,7 @@ export class Links extends ClientSDK {
   }
 
   /**
-   * Retrieve links count
+   * Count links
    *
    * @remarks
    * Retrieve the number of links for the authenticated workspace.
@@ -178,7 +178,7 @@ export class Links extends ClientSDK {
    * Upsert a link
    *
    * @remarks
-   * Upsert a link for the authenticated workspace by its URL. If a link with the same URL already exists, return it (or update it if there are any changes). Otherwise, a new link will be created.
+   * Upsert a link for the authenticated workspace by its URL. If a link with the same URL already exists, return it (or update it if there are any changes). Otherwise, a new link will be created. If you pass a `partnerId` (or a `programId` with a `tenantId`), a link of that partner is matched first, then a link that has no partner. Links of other partners are not matched. If you pass a `tenantId` without a `programId`, a partner's link is matched only if the link has that `tenantId`, or if the link has no `tenantId` and its partner has it.
    */
   async upsert(
     request?: operations.UpsertLinkRequestBody | undefined,

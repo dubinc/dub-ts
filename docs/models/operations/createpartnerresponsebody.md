@@ -16,7 +16,7 @@ let value: CreatePartnerResponseBody = {
   country: null,
   companyName: "Nicolas - Deckow",
   networkStatus: "banned",
-  defaultPayoutMethod: "tremendous",
+  defaultPayoutMethod: "wire",
   paypalEmail: null,
   stripeConnectId: "<id>",
   payoutsEnabledAt: "<value>",

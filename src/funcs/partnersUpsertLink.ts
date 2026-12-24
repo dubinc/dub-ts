@@ -31,7 +31,7 @@ import { Result } from "../types/fp.js";
  * Upsert a link for a partner
  *
  * @remarks
- * Upsert a link for a partner that is enrolled in your program. If a link with the same URL already exists, return it (or update it if there are any changes). Otherwise, a new link will be created.
+ * Upsert a link for a partner that is enrolled in your program. If the partner already has a link with the same URL, return it (or update it if there are any changes). Otherwise, a new link will be created.
  */
 export function partnersUpsertLink(
   client: DubCore,

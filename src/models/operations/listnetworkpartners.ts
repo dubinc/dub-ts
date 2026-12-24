@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -92,17 +93,18 @@ export type ListNetworkPartnersRequest = {
 /** @internal */
 export const QueryParamStatus$outboundSchema: z.ZodNativeEnum<
   typeof QueryParamStatus
-> = z.nativeEnum(QueryParamStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(QueryParamStatus));
 
 /** @internal */
 export const ListNetworkPartnersQueryParamSortBy$outboundSchema:
-  z.ZodNativeEnum<typeof ListNetworkPartnersQueryParamSortBy> = z.nativeEnum(
-    ListNetworkPartnersQueryParamSortBy,
-  );
+  z.ZodNativeEnum<typeof ListNetworkPartnersQueryParamSortBy> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(ListNetworkPartnersQueryParamSortBy)
+    );
 
 /** @internal */
-export const Platform$outboundSchema: z.ZodNativeEnum<typeof Platform> = z
-  .nativeEnum(Platform);
+export const Platform$outboundSchema: z.ZodNativeEnum<typeof Platform> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Platform));
 
 /** @internal */
 export type PartnerIds$Outbound = string | Array<string>;
@@ -112,7 +114,9 @@ export const PartnerIds$outboundSchema: z.ZodType<
   PartnerIds$Outbound,
   z.ZodTypeDef,
   PartnerIds
-> = z.union([z.string(), z.array(z.string())]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.string(), z.array(z.string())])
+);
 
 export function partnerIdsToJSON(partnerIds: PartnerIds): string {
   return JSON.stringify(PartnerIds$outboundSchema.parse(partnerIds));
@@ -135,18 +139,20 @@ export const ListNetworkPartnersRequest$outboundSchema: z.ZodType<
   ListNetworkPartnersRequest$Outbound,
   z.ZodTypeDef,
   ListNetworkPartnersRequest
-> = z.object({
-  status: QueryParamStatus$outboundSchema.default("discover"),
-  country: z.string().optional(),
-  starred: z.nullable(z.boolean()).optional(),
-  sortBy: ListNetworkPartnersQueryParamSortBy$outboundSchema.default(
-    "relevance",
-  ),
-  platform: Platform$outboundSchema.optional(),
-  partnerIds: z.union([z.string(), z.array(z.string())]).optional(),
-  page: z.number().int().optional(),
-  pageSize: z.number().int().default(100),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    status: QueryParamStatus$outboundSchema.default("discover"),
+    country: z.string().optional(),
+    starred: z.nullable(z.boolean()).optional(),
+    sortBy: ListNetworkPartnersQueryParamSortBy$outboundSchema.default(
+      "relevance",
+    ),
+    platform: Platform$outboundSchema.optional(),
+    partnerIds: z.union([z.string(), z.array(z.string())]).optional(),
+    page: z.number().int().optional(),
+    pageSize: z.number().int().default(100),
+  })
+);
 
 export function listNetworkPartnersRequestToJSON(
   listNetworkPartnersRequest: ListNetworkPartnersRequest,

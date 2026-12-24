@@ -4,7 +4,7 @@
 
 ### Available Operations
 
-* [list](#list) - List all messages
+* [list](#list) - List messages
 * [create](#create) - Send a message to a partner
 
 ## list

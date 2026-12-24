@@ -28,7 +28,7 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * List all payouts
+ * List payouts
  *
  * @remarks
  * Retrieve a paginated list of payouts for your partner program.

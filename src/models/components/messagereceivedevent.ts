@@ -3,8 +3,9 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
-import { ClosedEnum } from "../../types/enums.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import * as openEnums from "../../types/enums.js";
+import { ClosedEnum, OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -35,7 +36,7 @@ export const SourceType = {
 /**
  * Whether your program or the partner sent the message.
  */
-export type SourceType = ClosedEnum<typeof SourceType>;
+export type SourceType = OpenEnum<typeof SourceType>;
 
 /**
  * The partner in the conversation. `email` is `null` for partners from the network who haven't joined your program.
@@ -90,7 +91,7 @@ export type MessageReceivedEvent = {
 /** @internal */
 export const MessageReceivedEventEvent$inboundSchema: z.ZodNativeEnum<
   typeof MessageReceivedEventEvent
-> = z.nativeEnum(MessageReceivedEventEvent);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(MessageReceivedEventEvent));
 /** @internal */
 export const MessageReceivedEventEvent$outboundSchema: z.ZodNativeEnum<
   typeof MessageReceivedEventEvent
@@ -101,12 +102,14 @@ export const Attachments$inboundSchema: z.ZodType<
   Attachments,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string(),
-  size: z.number(),
-  type: z.string(),
-  url: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string(),
+    size: z.number(),
+    type: z.string(),
+    url: z.string(),
+  })
+);
 /** @internal */
 export type Attachments$Outbound = {
   name: string;
@@ -120,12 +123,14 @@ export const Attachments$outboundSchema: z.ZodType<
   Attachments$Outbound,
   z.ZodTypeDef,
   Attachments
-> = z.object({
-  name: z.string(),
-  size: z.number(),
-  type: z.string(),
-  url: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string(),
+    size: z.number(),
+    type: z.string(),
+    url: z.string(),
+  })
+);
 
 export function attachmentsToJSON(attachments: Attachments): string {
   return JSON.stringify(Attachments$outboundSchema.parse(attachments));
@@ -141,23 +146,31 @@ export function attachmentsFromJSON(
 }
 
 /** @internal */
-export const SourceType$inboundSchema: z.ZodNativeEnum<typeof SourceType> = z
-  .nativeEnum(SourceType);
+export const SourceType$inboundSchema: z.ZodType<
+  SourceType,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(SourceType));
 /** @internal */
-export const SourceType$outboundSchema: z.ZodNativeEnum<typeof SourceType> =
-  SourceType$inboundSchema;
+export const SourceType$outboundSchema: z.ZodType<
+  string,
+  z.ZodTypeDef,
+  SourceType
+> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(SourceType));
 
 /** @internal */
 export const MessageReceivedEventPartner$inboundSchema: z.ZodType<
   MessageReceivedEventPartner,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.string(),
-  name: z.string(),
-  email: z.nullable(z.string()),
-  image: z.nullable(z.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    name: z.string(),
+    email: z.nullable(z.string()),
+    image: z.nullable(z.string()),
+  })
+);
 /** @internal */
 export type MessageReceivedEventPartner$Outbound = {
   id: string;
@@ -171,12 +184,14 @@ export const MessageReceivedEventPartner$outboundSchema: z.ZodType<
   MessageReceivedEventPartner$Outbound,
   z.ZodTypeDef,
   MessageReceivedEventPartner
-> = z.object({
-  id: z.string(),
-  name: z.string(),
-  email: z.nullable(z.string()),
-  image: z.nullable(z.string()),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    name: z.string(),
+    email: z.nullable(z.string()),
+    image: z.nullable(z.string()),
+  })
+);
 
 export function messageReceivedEventPartnerToJSON(
   messageReceivedEventPartner: MessageReceivedEventPartner,
@@ -202,17 +217,19 @@ export const MessageReceivedEventData$inboundSchema: z.ZodType<
   MessageReceivedEventData,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.string(),
-  text: z.string(),
-  readInApp: z.nullable(z.string()),
-  readInEmail: z.nullable(z.string()),
-  createdAt: z.string(),
-  updatedAt: z.string(),
-  attachments: z.array(z.lazy(() => Attachments$inboundSchema)),
-  sourceType: SourceType$inboundSchema,
-  partner: z.lazy(() => MessageReceivedEventPartner$inboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    text: z.string(),
+    readInApp: z.nullable(z.string()),
+    readInEmail: z.nullable(z.string()),
+    createdAt: z.string(),
+    updatedAt: z.string(),
+    attachments: z.array(z.lazy(() => Attachments$inboundSchema)),
+    sourceType: SourceType$inboundSchema,
+    partner: z.lazy(() => MessageReceivedEventPartner$inboundSchema),
+  })
+);
 /** @internal */
 export type MessageReceivedEventData$Outbound = {
   id: string;
@@ -231,17 +248,19 @@ export const MessageReceivedEventData$outboundSchema: z.ZodType<
   MessageReceivedEventData$Outbound,
   z.ZodTypeDef,
   MessageReceivedEventData
-> = z.object({
-  id: z.string(),
-  text: z.string(),
-  readInApp: z.nullable(z.string()),
-  readInEmail: z.nullable(z.string()),
-  createdAt: z.string(),
-  updatedAt: z.string(),
-  attachments: z.array(z.lazy(() => Attachments$outboundSchema)),
-  sourceType: SourceType$outboundSchema,
-  partner: z.lazy(() => MessageReceivedEventPartner$outboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    text: z.string(),
+    readInApp: z.nullable(z.string()),
+    readInEmail: z.nullable(z.string()),
+    createdAt: z.string(),
+    updatedAt: z.string(),
+    attachments: z.array(z.lazy(() => Attachments$outboundSchema)),
+    sourceType: SourceType$outboundSchema,
+    partner: z.lazy(() => MessageReceivedEventPartner$outboundSchema),
+  })
+);
 
 export function messageReceivedEventDataToJSON(
   messageReceivedEventData: MessageReceivedEventData,
@@ -265,12 +284,14 @@ export const MessageReceivedEvent$inboundSchema: z.ZodType<
   MessageReceivedEvent,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.string(),
-  event: MessageReceivedEventEvent$inboundSchema,
-  createdAt: z.string(),
-  data: z.lazy(() => MessageReceivedEventData$inboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    event: MessageReceivedEventEvent$inboundSchema,
+    createdAt: z.string(),
+    data: z.lazy(() => MessageReceivedEventData$inboundSchema),
+  })
+);
 /** @internal */
 export type MessageReceivedEvent$Outbound = {
   id: string;
@@ -284,12 +305,14 @@ export const MessageReceivedEvent$outboundSchema: z.ZodType<
   MessageReceivedEvent$Outbound,
   z.ZodTypeDef,
   MessageReceivedEvent
-> = z.object({
-  id: z.string(),
-  event: MessageReceivedEventEvent$outboundSchema,
-  createdAt: z.string(),
-  data: z.lazy(() => MessageReceivedEventData$outboundSchema),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    event: MessageReceivedEventEvent$outboundSchema,
+    createdAt: z.string(),
+    data: z.lazy(() => MessageReceivedEventData$outboundSchema),
+  })
+);
 
 export function messageReceivedEventToJSON(
   messageReceivedEvent: MessageReceivedEvent,

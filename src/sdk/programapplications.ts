@@ -11,7 +11,7 @@ import { unwrapAsync } from "../types/fp.js";
 
 export class ProgramApplications extends ClientSDK {
   /**
-   * List all program applications
+   * List program applications
    *
    * @remarks
    * Retrieve a paginated list of applications for your partner program. Filter by `status` to list pending, approved, or rejected applications.
@@ -28,7 +28,7 @@ export class ProgramApplications extends ClientSDK {
   }
 
   /**
-   * Approve a partner application
+   * Approve a program application
    *
    * @remarks
    * Approve a pending partner application to your program. The partner will be enrolled in the specified group and notified of the approval.
@@ -45,7 +45,7 @@ export class ProgramApplications extends ClientSDK {
   }
 
   /**
-   * Reject a partner application
+   * Reject a program application
    *
    * @remarks
    * Reject a pending partner application to your program. The partner will be notified via email that their application was not approved.

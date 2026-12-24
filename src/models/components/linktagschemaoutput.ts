@@ -3,8 +3,9 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
-import { ClosedEnum } from "../../types/enums.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -24,7 +25,7 @@ export const Color = {
 /**
  * The color of the tag.
  */
-export type Color = ClosedEnum<typeof Color>;
+export type Color = OpenEnum<typeof Color>;
 
 export type LinkTagSchemaOutput = {
   /**
@@ -42,20 +43,21 @@ export type LinkTagSchemaOutput = {
 };
 
 /** @internal */
-export const Color$inboundSchema: z.ZodNativeEnum<typeof Color> = z.nativeEnum(
-  Color,
-);
+export const Color$inboundSchema: z.ZodType<Color, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Color));
 
 /** @internal */
 export const LinkTagSchemaOutput$inboundSchema: z.ZodType<
   LinkTagSchemaOutput,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.string(),
-  name: z.string(),
-  color: Color$inboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    name: z.string(),
+    color: Color$inboundSchema,
+  })
+);
 
 export function linkTagSchemaOutputFromJSON(
   jsonString: string,

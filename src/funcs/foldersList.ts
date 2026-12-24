@@ -29,7 +29,7 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * List all folders
+ * List folders
  *
  * @remarks
  * Retrieve a paginated list of folders for the authenticated workspace.
