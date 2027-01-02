@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f28179cc-ef59-426d-9e85-60cec22fc642
 management:
-  docChecksum: 6cec82e91fb3ee70581f7ba5c6d414f2
+  docChecksum: addc58e53872b58854bdaee3f054ec5e
   docVersion: 0.0.1
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.76.0
-  configChecksum: 1e66cdd86863c68c8da7586f34eed169
+  releaseVersion: 0.76.1
+  configChecksum: 1ed04fc1c368ecbdcfbb375329252a95
   repoURL: https://github.com/dubinc/dub-ts.git
   installationURL: https://github.com/dubinc/dub-ts
   published: true
 persistentEdits:
-  generation_id: 7d1a2f8a-2abf-46bc-9492-291f896936eb
-  pristine_commit_hash: 9780d3201d2c6bbc86f5e7207664158640b7666f
-  pristine_tree_hash: 65a6f0d46fc3678a43e326ad60f3a541616fd038
+  generation_id: 20a44d91-ea3b-438f-87b3-c40792407562
+  pristine_commit_hash: cac8fdf15f6cb60e75b0d31f7e46caf10b449d31
+  pristine_tree_hash: 243a692af61f36516617af1152fba096be9c2513
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -1736,8 +1736,8 @@ trackedFiles:
     pristine_git_object: 8802606da0785db897490515a0d4c301538744a9
   docs/models/operations/tracksaleresponsebody.md:
     id: 1b0119eddf5d
-    last_write_checksum: sha1:49e5f772c9121780b582c6c66a801cbda7a20a47
-    pristine_git_object: 1a4d12af98bb1b31d25a37f19a342bf718d58c26
+    last_write_checksum: sha1:8fbedb712238e3398387c69c240b1a7b6b7892b2
+    pristine_git_object: 376d0facb03c401da3b3bf57051add9c3e9e8a0f
   docs/models/operations/tracksalesale.md:
     id: df093b55a04a
     last_write_checksum: sha1:1bcc345ac730cd2c2e73829a181fac7228768554
@@ -2012,12 +2012,12 @@ trackedFiles:
     pristine_git_object: b15f2223f26e640398024c665696a631aa8cc97a
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:f132d7a998ffdf20b21405ce256152cdb2ea825a
-    pristine_git_object: 8ab671da2b71b530a0783e7c43a39391b4cfc4c1
+    last_write_checksum: sha1:a0b516282a5eeb6ab79b163b1afc08221b4aedee
+    pristine_git_object: b899997b500ab098138c32100daf6e74bb9f65d8
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:467b46be682429eed23bea248408006d1c956b99
-    pristine_git_object: b568bd20937a2c0fe3e79b04dfcb7e47b598d270
+    last_write_checksum: sha1:7afda776a6a1c0de4c7892d828c1c82edca2a080
+    pristine_git_object: 108a91386fd24759722821757d8f0c19a06c48f5
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:f9ef229e4b8c8413b69fb9fb091aa6758b05d99f
@@ -2288,8 +2288,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:d558751410601961e3059412a878745b9461fdd6
-    pristine_git_object: 92bcf3f8e91af6ca27918e5a84b20dfff5114de9
+    last_write_checksum: sha1:45ba55a6c4d00a0c6d01f7ff3345cb81455f83d8
+    pristine_git_object: 7fa8e5a30b78f0c34935e0f110fd436a7f79ea4b
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -2760,8 +2760,8 @@ trackedFiles:
     pristine_git_object: c34ec3ed744e101df8c6cc4d8763b6ebeedd011b
   src/models/operations/tracksale.ts:
     id: d2737ce00002
-    last_write_checksum: sha1:758fd230f291a3efa80fa1b4f07393770752e8f9
-    pristine_git_object: 6f2b05374950ddeb4d519f2a5d8a7507b241e33d
+    last_write_checksum: sha1:5fe7b053ff1bf53cc010d3f736c3bd7bfd3bc7fb
+    pristine_git_object: 78227059fd9fc3bc03cb85edb747be0c8789b36b
   src/models/operations/unbanpartner.ts:
     id: a28a7fce7ad4
     last_write_checksum: sha1:571ef7a96b4a34c95a8ee2a8674118243da087b0
@@ -4883,13 +4883,6 @@ examples:
           application/json: {"error": {"code": "internal_server_error", "message": "The requested resource was not found."}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `dub.partners.list()`:  `response.[].defaultPayoutMethod.enum(wire)` **Added** (Breaking ⚠️)
-  * `dub.partners.create()`:  `response.defaultPayoutMethod.enum(wire)` **Added** (Breaking ⚠️)
-  * `dub.programApplications.list()`:  `response.[].partner.defaultPayoutMethod.enum(wire)` **Added** (Breaking ⚠️)
-  * `dub.payouts.list()`:  `response.[]` **Changed** (Breaking ⚠️)
-  * `dub.qrCodes.get()`: **Removed** (Breaking ⚠️)
 generatedFiles:
   - .gitattributes
   - .npmignore
