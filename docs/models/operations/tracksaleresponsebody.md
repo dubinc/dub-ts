@@ -1,6 +1,6 @@
 # TrackSaleResponseBody
 
-A sale was tracked.
+A sale was tracked. `customer` and `sale` can be `null` when an invoice ID or idempotency key is repeated.
 
 ## Example Usage
 

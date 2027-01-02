@@ -95,7 +95,7 @@ export type TrackSaleSale = {
 };
 
 /**
- * A sale was tracked.
+ * A sale was tracked. `customer` and `sale` can be `null` when an invoice ID or idempotency key is repeated.
  */
 export type TrackSaleResponseBody = {
   eventName: string;
